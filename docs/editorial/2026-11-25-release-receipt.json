@@ -1,0 +1,39 @@
+{
+  "assignedDate": "2026-11-25",
+  "status": "published-and-verified",
+  "url": "https://cposeyrealestate.com/blog/jbsa-remote-home-closing-without-spouse/",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/45",
+  "merge": "7b4b747452dc71a299abad756e9e9ae7ac7870b1",
+  "build": "38cc2ace-7dd4-4dfa-a381-93a00ae54b03",
+  "actualReleaseTime": "2026-11-30T14:03:11.674Z",
+  "actualReleaseLocal": "2026-11-30T08:03:11.674-06:00",
+  "buildOutcome": "success",
+  "finalHead": "906d086f14e3aaa46719e61da334420383f44c94",
+  "verifiedAt": "2026-11-30T14:04:11.799Z",
+  "dateRaw": "2026-11-30T07:54:31-06:00",
+  "displayDate": "November 30, 2026",
+  "plannedTimestampNotActualRelease": true,
+  "dateModified": null,
+  "article": true,
+  "metadataCanonicalAuthor": true,
+  "image": true,
+  "sitemap": true,
+  "robots": true,
+  "faqCount": 4,
+  "faqSchemaMatches": true,
+  "listings": [
+    {
+      "url": "https://cposeyrealestate.com/",
+      "position": 1,
+      "label": "Published November 30, 2026"
+    },
+    {
+      "url": "https://cposeyrealestate.com/blog/",
+      "position": 1,
+      "label": "Published November 30, 2026"
+    }
+  ],
+  "releaseWasLate": true,
+  "searchDemand": "Exact-topic demand unverified; CSV has no matching rows and calendar windows are unknown. No market-volume claim.",
+  "overlap": "RelatedOct2VAcost/Oct4UniversalCityparagraphs; dedicatedabsentspousesigningworkflowdistinct."
+}
