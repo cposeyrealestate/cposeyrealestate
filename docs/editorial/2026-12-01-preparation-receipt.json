@@ -1,0 +1,42 @@
+{
+  "assignedDate": "2026-12-01",
+  "status": "revalidated-against-current-master-awaiting-final-head-checks",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/48",
+  "branch": "codex/jbsa-pcs-sell-or-rent-2026-12-01",
+  "base": "f41e20c5ba896eae9c6842ea01d6aeeb603e4e79",
+  "url": "https://cposeyrealestate.com/blog/pcsing-away-jbsa-sell-home-or-rent/",
+  "dateRaw": "2026-12-01T06:00:00-06:00",
+  "plannedTimestampNotActualRelease": true,
+  "published": false,
+  "productionMergeByPreparation": false,
+  "notBefore": "2026-12-01T06:00:00-06:00",
+  "approval": "User approved all seven in listed order in publishing chat November30, then confirmed perfect.",
+  "preparedAt": "2026-11-30T13:45:44.666Z",
+  "build": true,
+  "tests": 48,
+  "seo": {
+    "html": 257,
+    "sitemap": 253
+  },
+  "priorRecordsPreserved": 167,
+  "totalPosts": 168,
+  "faqCount": 4,
+  "faqSchemaMatches": true,
+  "linksHttp200": 7,
+  "desktopWidth": 1440,
+  "mobileWidth": 390,
+  "horizontalOverflow": false,
+  "searchDemand": "Exact-topic demand unverified; no matching rows in available CSV, calendar dates unknown.",
+  "basePr": null,
+  "retargetToMasterAfterBasePublishes": false,
+  "manifest": "docs/editorial/2026-11-30-12-06-approved-lineup.md",
+  "currentHeadChecks": {
+    "status": "pending-final-push",
+    "require": [
+      "validate",
+      "Workers Builds: cposeyrealestate"
+    ]
+  },
+  "baseBranch": "master",
+  "revalidatedAt": "2026-11-30T14:09:13.804Z"
+}

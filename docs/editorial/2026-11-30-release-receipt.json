@@ -1,0 +1,39 @@
+{
+  "assignedDate": "2026-11-30",
+  "status": "published-and-verified",
+  "url": "https://cposeyrealestate.com/blog/can-afford-sell-new-braunfels-home-after-2022/",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/47",
+  "merge": "a907390f7b477ce684e27411ceee53261ae57bf9",
+  "build": "ae4ea477-f794-4977-8cdb-6598f4e6c1f1",
+  "actualReleaseTime": "2026-11-30T13:55:16.728Z",
+  "actualReleaseLocal": "2026-11-30T07:55:16.728-06:00",
+  "buildOutcome": "success",
+  "finalHead": "4ddf1a1f7baf2a9715bf15edf3babdb22c71d847",
+  "verifiedAt": "2026-11-30T14:10:15.762Z",
+  "dateRaw": "2026-11-30T07:36:16-06:00",
+  "displayDate": "November 30, 2026",
+  "plannedTimestampNotActualRelease": true,
+  "dateModified": null,
+  "article": true,
+  "metadataCanonicalAuthor": true,
+  "image": true,
+  "sitemap": true,
+  "robots": true,
+  "faqCount": 4,
+  "faqSchemaMatches": true,
+  "listings": [
+    {
+      "url": "https://cposeyrealestate.com/",
+      "position": 3,
+      "label": "Published November 30, 2026"
+    },
+    {
+      "url": "https://cposeyrealestate.com/blog/",
+      "position": 3,
+      "label": "Published November 30, 2026"
+    }
+  ],
+  "releaseWasLate": true,
+  "searchDemand": "Exact-topic demand unverified; CSV has no matching rows and calendar windows are unknown. No market-volume claim.",
+  "overlap": "Related Nov9offer-netmath; pre-listingfundingdecisiondistinct, useralerted."
+}
