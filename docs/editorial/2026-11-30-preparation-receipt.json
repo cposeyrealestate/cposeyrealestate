@@ -1,0 +1,42 @@
+{
+  "assignedDate": "2026-11-30",
+  "status": "published-and-verified",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/47",
+  "head": "4ddf1a1f7baf2a9715bf15edf3babdb22c71d847",
+  "branch": "codex/new-braunfels-selling-equity-2026-11-30",
+  "base": "80a60244bc65fe2286e77132d788175ddb1ab959",
+  "url": "https://cposeyrealestate.com/blog/can-afford-sell-new-braunfels-home-after-2022/",
+  "dateRaw": "2026-11-30T07:36:16-06:00",
+  "plannedTimestampNotActualRelease": true,
+  "published": true,
+  "productionMergeByPreparation": false,
+  "notBefore": "2026-11-30T06:00:00-06:00",
+  "approval": "User approved all seven in listed order in publishing chat November30, then confirmed perfect.",
+  "preparedAt": "2026-11-30T13:45:44.666Z",
+  "build": true,
+  "tests": 48,
+  "seo": {
+    "html": 254,
+    "sitemap": 250
+  },
+  "priorRecordsPreserved": 164,
+  "totalPosts": 165,
+  "faqCount": 4,
+  "faqSchemaMatches": true,
+  "linksHttp200": 7,
+  "desktopWidth": 1440,
+  "mobileWidth": 390,
+  "horizontalOverflow": false,
+  "searchDemand": "Exact-topic demand unverified; no matching rows in available CSV, calendar dates unknown.",
+  "basePr": null,
+  "retargetToMasterAfterBasePublishes": false,
+  "manifest": "docs/editorial/2026-11-30-12-06-approved-lineup.md",
+  "currentHeadChecks": {
+    "head": "4ddf1a1f7baf2a9715bf15edf3babdb22c71d847",
+    "validate": "success",
+    "workersBuilds": "success",
+    "verifiedAt": "2026-11-30T13:50:59Z"
+  },
+  "publicationReceipt": "docs/editorial/2026-11-30-release-receipt.json",
+  "actualReleaseTime": "2026-11-30T13:55:16.728Z"
+}

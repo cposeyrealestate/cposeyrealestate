@@ -1,0 +1,21 @@
+# November30 — Can a recent New Braunfels buyer fund a sale?
+
+User selected approved topic in publishing chatNovember30. Reader: NewBraunfels owner planning relocation or another sale after buying since2022. BOFU seller exception. Primaryquerycluster: equity/cash needed to sell. Related editorial questions: payoff versus balance; positiveequity versus cashshortfall; selling-cost estimate; additional liens; move cash; short-sale approval. These are scope phrases, not measured volume.
+
+Sources accessedNovember30:
+- https://www.consumerfinance.gov/ask-cfpb/what-is-a-payoff-amount-and-is-it-the-same-as-my-current-balance-en-205/ reviewedAug28,2026: date-specific payoff differs from balance, includes interest/unpaidfees/applicablepenalty. The initially guessed243URL failed; correct205page successfullyverified. No failedverificationclaim.
+- https://consumer.ftc.gov/articles/your-rights-when-paying-your-mortgage (Aug2022): payoff/loan-document penalty checks. No olderCOVID-related relief claims repeated.
+- https://www.consumerfinance.gov/housing/housing-insecurity/help-for-homeowners/avoid-foreclosure/ updatedSept30,2026: fullpayoff/selling expenses, short-sale approval by servicer/loanowner, othersecuredloans, contactservicer/counselor if paymenttrouble. No guarantee of qualification, deficiencyforgiveness or tax outcome.
+- https://www.trec.texas.gov/forms/short-sale-addendum-0 current45-2 effectiveApr1,2021; actualPDF https://www.trec.texas.gov/sites/default/files/pdf-forms/45-2_1.pdf reviewed. Consent/agreement/full satisfaction/release; formexistence doesnotproveapproval. Generic no-0landingfailed; correctprimarypageverified.
+
+Overlap: November9written-low-offer guide shares netmath but different trigger/decision; fullreviewdone and useralertedbeforepublication. November17low-appraisal is post-contract financing; November2holiday timing and November5buy/sellcoordination are separate. No dedicated prelistingcashshortfall article found. Full6month/30day/60day queue review in approvedmanifest. This article links November9guide and avoids redoing its two-offer table/negotiation sections.
+
+Demand: availableQueries.csv no matching equity/underwater/payoff rows, calendarwindowsunknown; no market-volume proof. Standing selected-topic authorization allows proceeding with disclosed limitation. No inventedaccess/volumes/currentmarketstatistics. Buyingafter2022 is NOT presented as proof of negativeequity or localpricedrop.
+
+Body1026words, answerfirst, real2coltable. Hypothetical prices425000/400000/375000 minus assumed385000payoff and25000expenses yield15000/-10000/-35000; notlocalprices/typicalfees/recommendedbudget. Middle row demonstrates positiveprice-minus-debt withnegativecashaftersaleexpenses. Four usefulfaqItems, no duplicatebodyFAQ; nextstep sellerestimate/contact. All164publishedmasterrecords mustremainunchanged. Existingauthoredasset texas-option-period-protect-earnest-money-new-braunfels.webp alreadyviewed stone/stucco/metalroof sunset; accuratealt,blankcaption,no namedpropertyclaim.
+
+AssignedNovember30,6AMCentral; actualapproval/preparationlate. dateRaw honestpreparationtime isNOTactualdeployment. Prepdoesnotmerge; publisher records actualproduction/live/BOTHlisting success and adjusts timestamp honestlyifneeded. FinalURL https://cposeyrealestate.com/blog/can-afford-sell-new-braunfels-home-after-2022/. Build/tests/SEO/links/meta/image/schema/FAQ/sitemap/desktop/mobile andbothcurrentheadchecksrequired; validation/PRpending. Importer notrun, listinghelperpreserved. No guarantee of indexing/rankings/AIcitation; measurements separate andno extra monitoring.
+
+Local validation completedNovember30: build/all48tests/SEO254HTML250sitemapURLs/content/meta/canonical/image/7HTTP200links/one realHTMLtable/4matchingFAQs-schema/sitemap/firstbuiltPublishedNovember30card BOTHlistings passed. Desktop1440/mobile390/table/FAQ screenshots reviewed with embeddedlocalassets; no horizontal document overflow. All164masterrecords unchanged; total165. PR/currentheadCIpending; preparation didnotmerge.
+
+Prepared PR47: https://github.com/cposeyrealestate/cposeyrealestate/pull/47. Branchcodex/new-braunfels-selling-equity-2026-11-30. Current-head GitHubchecks pending; do not call published. Publisher ownsproductionmerge/deployment/livechecks.
