@@ -51,6 +51,7 @@ async function loadConversions(range, signal, active) {
   const configured = actionNames.length ? await request('plausible', { metrics: ['visitors', 'events'], date_range: range, dimensions: ['event:goal'], filters: [['is', 'event:goal', actionNames]], pagination: { limit: 100 } }, signal) : { results: [] };
   if (!active()) return;
   const rows = configured.results || [];
+  $('bookingCount').textContent = '—';
   const actions = rows;
   $('contactActionsBody').innerHTML = actions.map(row => '<tr><td>' + escape(row.dimensions[0].replace(' Link Click', ' link clicks')) + '</td><td class="num">' + number(row.metrics[1]) + '</td></tr>').join('');
   if (!actions.length) empty('contactActionsBody', 2, 'No recorded contact-click goals in this period.');
@@ -74,7 +75,7 @@ async function loadConversions(range, signal, active) {
   if (!active()) return;
   const total = summary.results?.[0]?.metrics || [0, 0];
   $('leadCount').textContent = number(total[0]); $('leadRate').textContent = pct(total[1]); $('aiLeadCount').textContent = number(ai.results?.[0]?.metrics?.[0]);
-  $('leadStatus').textContent = 'The total counts confirmed form-submission events. Source and landing-page rows count visitors who submitted and their conversion rate. This total includes inquiry forms, resource requests, and general signups. Use the form breakdown to distinguish them. These are not closed transactions. Tracking began November 3, 2026.';
+  $('leadStatus').textContent = 'Totals include accepted form submissions and confirmed embedded consultation bookings. Source and landing-page rows count converting visitors. Use the type breakdown to distinguish inquiries, resource requests, signups, and bookings. Form tracking began November 3, 2026; embedded booking tracking began November 30, 2026. These are not closed transactions.';
   $('leadSourcesBody').innerHTML = (sources.results || []).map(r => '<tr><td>' + escape(r.dimensions[0] || 'Direct / None') + '</td><td class="num">' + number(r.metrics[0]) + '</td><td class="num">' + pct(r.metrics[1]) + '</td></tr>').join('');
   $('leadPagesBody').innerHTML = (pages.results || []).map(r => '<tr>' + pageCell(r.dimensions[0]) + '<td class="num">' + number(r.metrics[0]) + '</td><td class="num">' + pct(r.metrics[1]) + '</td></tr>').join('');
   if (!sources.results?.length) empty('leadSourcesBody', 3, 'No recorded lead sources in this period.');
@@ -83,15 +84,16 @@ async function loadConversions(range, signal, active) {
     request('plausible', { ...base, metrics:['events','visitors'], dimensions:['event:page'], pagination:{limit:25} }, signal).then(data=>{
       if(!active())return;
       $('submissionPagesBody').innerHTML=(data.results||[]).map(r=>'<tr>'+pageCell(r.dimensions[0])+'<td class="num">'+number(r.metrics[0])+'</td><td class="num">'+number(r.metrics[1])+'</td></tr>').join('');
-      if(!data.results?.length)empty('submissionPagesBody',3,'No confirmed submission pages recorded in this period.');
+      if(!data.results?.length)empty('submissionPagesBody',3,'No confirmed conversion pages recorded in this period.');
     }).catch(error=>{if(active()&&error.name!=='AbortError')empty('submissionPagesBody',3,'Submission-page breakdown unavailable; totals above remain valid.');}),
     request('plausible', { ...base, metrics:['events'], dimensions:['event:props:form'], pagination:{limit:100} }, signal).then(data=>{
       if(!active())return;
       const rows=data.results||[];
       $('inquiryCount').textContent=number(rows.filter(r=>INQUIRY_FORMS.includes(r.dimensions[0])).reduce((sum,r)=>sum+Number(r.metrics[0]||0),0));
+      $('bookingCount').textContent=number(rows.filter(r=>r.dimensions[0]==='tidycal-booking').reduce((sum,r)=>sum+Number(r.metrics[0]||0),0));
       $('submissionFormsBody').innerHTML=rows.map(r=>'<tr><td>'+escape(FORM_LABELS[r.dimensions[0]]||'Unclassified form')+'</td><td class="num">'+number(r.metrics[0])+'</td></tr>').join('');
-      if(!rows.length)empty('submissionFormsBody',2,'No classified form-submission events recorded in this period.');
-    }).catch(error=>{if(active()&&error.name!=='AbortError'){ $('inquiryCount').textContent='—';empty('submissionFormsBody',2,'Form-type breakdown unavailable. No inquiry count is inferred.');}}),
+      if(!rows.length)empty('submissionFormsBody',2,'No classified conversion events recorded in this period.');
+    }).catch(error=>{if(active()&&error.name!=='AbortError'){ $('inquiryCount').textContent='—'; $('bookingCount').textContent='—'; empty('submissionFormsBody',2,'Form-type breakdown unavailable. No inquiry count is inferred.');}}),
   ]);
 
 }
@@ -149,7 +151,7 @@ document.addEventListener('admin:refresh', async event => {
   const id = ++generation; const active = () => id === generation;
   const signal = controller.signal; const range = event.detail.range;
   context = settledRange(range); shortcuts();
-  for (const id of ['aiVisitors', 'aiVisits', 'leadCount', 'leadRate', 'aiLeadCount', 'inquiryCount']) $(id).textContent = '—';
+  for (const id of ['aiVisitors', 'aiVisits', 'leadCount', 'leadRate', 'aiLeadCount', 'inquiryCount', 'bookingCount']) $(id).textContent = '—';
   $('aiStatus').textContent = 'Loading AI referrals…'; $('leadStatus').textContent = 'Loading conversion data…'; $('searchChange').textContent = 'Loading page-level search data…';
   for (const [id, cols] of [['aiSourcesBody',3],['aiPagesBody',2],['leadSourcesBody',3],['leadPagesBody',3],['contactActionsBody',2],['submissionPagesBody',3],['submissionFormsBody',2],['searchPagesBody',6],['searchChangesBody',4],['searchQueryChangesBody',6]]) empty(id, cols, 'Loading…');
   await Promise.allSettled([

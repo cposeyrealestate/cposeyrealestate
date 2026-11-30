@@ -28,7 +28,9 @@ const tidyCalPath = 'cposeyrealestate/satx-relocation';
 
 <script>
   import { initBooking } from '../lib/booking.mjs';
+  import { initBookingRedirect } from '../lib/booking-redirect.mjs';
   for (const slot of document.querySelectorAll<HTMLElement>('[data-booking-slot]')) {
+    initBookingRedirect(slot, window, { redirect: false });
     initBooking(slot);
   }
 </script>
