@@ -30,3 +30,5 @@ Demand: available Queries.csv searched November30 for equity/underwater/payoff/s
 ## Prior assignments remain separate
 
 Actual live/master latest article remains November24 out-of-state seller. November25 PR45 /head01ca9fa9ad936f1713e42549deb42d31a9d4143f and November26 PR46 /head5f191cf49c568f5107def4352a96f57d7b40cf30 remain OPEN/UNMERGED; both current-head checks successful, direct URLs404 onNovember30. Do not claim their publication or count them as current-week articles. PR46 is stacked onPR45; after45publishes retarget46tomaster/integrate/revalidate. November27walkthrough,28solar,29title-insurance assignments have no preparedPR found and no publication record. Do not silently erase or move their dates. Publisher may handle authorized overdue releases after checks; this preparation run does not merge.
+
+November30 handoff: PR47 https://github.com/cposeyrealestate/cposeyrealestate/pull/47, URL /blog/can-afford-sell-new-braunfels-home-after-2022/. Local validation passed; finalheadCIpending. No productionmerge inpreparation. Preserveoldpublishedrecords andconcurrent overdue45/46 whenintegrating.
