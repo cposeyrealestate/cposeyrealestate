@@ -5,12 +5,20 @@ import Footer from '../../components/Footer.astro';
 import ParallaxBanner from '../../components/ParallaxBanner.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import VideoEmbed from '../../components/VideoEmbed.astro';
-import { articleSchema, breadcrumbSchema } from '../../lib/schema';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
 
 const pageTitle = 'New Construction Homes in New Braunfels | Compare Builders';
 const pageDescription = 'Explore New Braunfels new construction homes. Compare quick move-ins, Veramendi and Mayfair, builder offers, inspections, and full costs with Cody Posey.';
+const faqs = [
+  { q: 'Where can I search new construction homes in New Braunfels?', a: 'Use Cody’s New Home Buddy search, then compare the actual home, builder, included features, financing terms and completion status. A community guide is not a live inventory list.' },
+  { q: 'Which builders can I compare at Mayfair?', a: 'Mayfair’s official builder directory, reviewed November 30, 2026, lists Perry Homes, Coventry Homes, David Weekley Homes, Scott Felder Homes and D.R. Horton. Check the current directory and the specific collection for availability and terms.' },
+  { q: 'Do I need my own agent when buying new construction?', a: 'You can choose your own buyer’s agent. Discuss representation, registration requirements and compensation before touring models. The builder’s sales team represents the builder; builder-paid compensation is not guaranteed.' },
+  { q: 'How should I compare builder incentives?', a: 'Request a written offer for the actual home and compare price, lender fees, cash to close and the payment after any temporary discount ends. Include taxes, insurance, HOA obligations and applicable assessments.' },
+  { q: 'Is a quick move-in home ready for my PCS deadline?', a: 'Confirm construction status, inspections, remaining work and written closing terms for the particular home. A quick move-in label alone does not guarantee a closing date.' },
+];
 const pageSchema = [
-  articleSchema({ title: pageTitle, description: pageDescription, url: '/new-braunfels/new-construction/', dateModified: '2026-11-03' }),
+  faqSchema(faqs),
+  articleSchema({ title: pageTitle, description: pageDescription, url: '/new-braunfels/new-construction/', dateModified: '2026-11-30' }),
   breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'New Braunfels', url: '/new-braunfels/' },
@@ -23,7 +31,7 @@ const pageSchema = [
   title={pageTitle}
   description={pageDescription}
   schema={pageSchema}
-  modifiedTime="2026-11-03"
+  modifiedTime="2026-11-30"
 >
   <Navbar />
   <main style="padding-top: 80px;">
@@ -38,7 +46,7 @@ const pageSchema = [
         <h1>New <span style="color:#FF1616;">Construction</span> Homes in New Braunfels, TX</h1>
         <p>Compare quick move-ins, builder homes, and communities with a plan for your budget and move date.</p>
         <div class="nc-actions"><a class="btn btn-primary" href="https://a.nhb.app/u/cposeyrealestate" target="_blank" rel="noopener">Search new homes</a><a class="btn btn-outline" href="#contact">Request a builder comparison</a></div>
-        <p>Search opens on New Home Buddy. Community guide reviewed November 3, 2026.</p>
+        <p>Search opens on New Home Buddy. Builder comparison updated November 30, 2026.</p>
       </div>
     </div>
 
@@ -74,6 +82,20 @@ const pageSchema = [
         </ul>
       </div>
     </section>
+
+    <section class="section" id="builders"><div class="container">
+      <h2>Compare builders before you choose a New Braunfels home</h2>
+      <p>Start with the actual floor plan and homesite. Two homes with the same advertised base price can differ in included work, lot cost, construction stage and financing conditions.</p>
+      <div class="nc-table-wrap"><table class="nc-table"><caption>Builder search starting points, reviewed November 30, 2026</caption><thead><tr><th scope="col">Community</th><th scope="col">Official starting point</th><th scope="col">What to compare next</th></tr></thead><tbody>
+        <tr><th scope="row">Mayfair</th><td><a href="https://mayfairtx.com/homebuilders/" target="_blank" rel="noopener">Builder directory</a>: Perry Homes, Coventry Homes, David Weekley Homes, Scott Felder Homes and D.R. Horton.</td><td>Compare collections, the selected lot, completed features and the written offer for a specific home.</td></tr>
+        <tr><th scope="row">Veramendi</th><td><a href="https://veramenditx.com/find-your-home/" target="_blank" rel="noopener">Official home finder</a>, plus the <a href="/new-braunfels/neighborhoods/veramendi/">Veramendi buyer guide</a>.</td><td>Compare available homes, community phase and the exact parcel’s tax and assessment information.</td></tr>
+      </tbody></table></div>
+      <h3>Bring two written offers to the comparison</h3>
+      <p>For each home, collect the total price, included features, lot premium, lender estimate, incentive conditions and expected closing date. Compare monthly costs after any temporary rate discount ends. Ask what changes if you use a different lender or title provider.</p>
+      <h3>Match the construction stage to your move</h3>
+      <p>For a fixed report date, compare completed inventory with homes still under construction. Ask about inspection access, outstanding work and contract provisions for delays. For a custom project, include site work and utility feasibility in the budget.</p>
+      <p><a href="#contact">Send Cody your builder shortlist</a> or <a href="/contact/#book">book a free builder-comparison call</a>. Military buyers can start with the <a href="/military-relocation/">PCS to JBSA guide</a>.</p>
+    </div></section>
 
     <!-- Benefits & Tradeoffs -->
     <section class="section" style="background: var(--light-gray);">
@@ -159,18 +181,7 @@ const pageSchema = [
       <div class="container">
         <h2>Frequently Asked Questions About New Construction</h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary>Do I need my own agent when buying new construction?</summary>
-            <p>You can choose your own buyer’s agent. The builder’s sales team represents the builder. Discuss registration requirements and a written buyer agreement before touring; builder-paid compensation is not guaranteed. Your agent can help compare options, negotiate terms, coordinate inspections, and track the purchase process.</p>
-          </details>
-          <details class="faq-item">
-            <summary>What builder incentives are currently available in New Braunfels?</summary>
-            <p>Builder incentives change frequently and vary by community and builder. Common incentives include interest rate buydowns, closing cost contributions, free upgrades, and reduced lot premiums on inventory homes. Some builders offer more aggressive incentives on homes that are completed or near completion. Request a current, written offer for the specific home. I can help compare the offer with alternatives, including financing conditions and costs after any temporary discount ends.</p>
-          </details>
-          <details class="faq-item">
-            <summary>How long does it take to build a new home?</summary>
-            <p>Timing depends on the specific home’s construction stage, approvals, selections, and builder schedule. Ask for written completion terms and discuss delays. A completed or nearly completed inventory home may better match a fixed move date, but its closing date still needs confirmation.</p>
-          </details>
+          {faqs.map(faq => <details class="faq-item"><summary>{faq.q}</summary><p>{faq.a}</p></details>)}
         </div>
       </div>
     </section>

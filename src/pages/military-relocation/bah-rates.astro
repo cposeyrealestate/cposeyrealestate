@@ -7,7 +7,7 @@ import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
 import { bahGroups, formatUsd, BAH_YEAR, BAH_MHA, BAH_MHA_NAME, BAH_EFFECTIVE } from '../../data/bah-2026';
 
 const pageTitle = `${BAH_YEAR} BAH Rates for JBSA | Randolph, Fort Sam Houston & Lackland | Cody Posey`;
-const pageDescription = `Official ${BAH_YEAR} BAH rates for Joint Base San Antonio (MHA ${BAH_MHA}) — every pay grade E-1 through O-7+, with and without dependents. Look up your rate and see what it buys near JBSA-Randolph, Fort Sam Houston, and Lackland.`;
+const pageDescription = `${BAH_YEAR} JBSA BAH rates by pay grade and dependent status. Look up San Antonio MHA ${BAH_MHA} rates and compare housing costs near Randolph, Lackland and Fort Sam.`;
 
 const allRows = bahGroups.flatMap((g) => g.rows);
 const e5 = allRows.find((r) => r.grade === 'E-5')!;
@@ -43,7 +43,7 @@ const faqs = [
 ];
 
 const pageSchema = [
-  articleSchema({ title: pageTitle, description: pageDescription, url: '/military-relocation/bah-rates/' }),
+  articleSchema({ title: pageTitle, description: pageDescription, url: '/military-relocation/bah-rates/', dateModified: '2026-11-30' }),
   breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Military Relocation / PCS to JBSA', url: '/military-relocation/' },
@@ -73,6 +73,7 @@ const lookupData = Object.fromEntries(allRows.map((r) => [r.grade, [r.withDeps, 
   title={pageTitle}
   description={pageDescription}
   schema={pageSchema}
+  modifiedTime="2026-11-30"
 >
   <Navbar />
   <main style="padding-top: 80px;">
@@ -190,6 +191,16 @@ const lookupData = Object.fromEntries(allRows.map((r) => [r.grade, [r.withDeps, 
       </div>
     </section>
 
+    <section class="section bah-section--alt" id="housing-budget"><div class="container">
+      <h2>Turn your JBSA BAH lookup into a home-buying budget</h2>
+      <p>Your allowance and a mortgage estimate answer different questions. Confirm your individual entitlement with your finance office, then compare the costs for the actual home with your lender and insurer.</p>
+      <h3>Compare the full cost of the property</h3>
+      <p>Include principal, interest, property taxes, homeowners insurance and any required mortgage insurance in the financing comparison. Add HOA obligations, applicable assessments, utilities and maintenance to your household budget. Use the <a href="/mortgage-calculator/">mortgage calculator</a> to organize scenarios, then replace assumptions with actual quotes.</p>
+      <h3>Keep move-in cash separate from the monthly allowance</h3>
+      <p>Ask your lender and closing team to estimate deposits, closing costs, prepaid items and other cash requirements. Include the cost of moving or temporary housing in a separate plan. BAH does not itself guarantee loan approval or that every ownership expense will be covered.</p>
+      <p>See the official <a href="https://militarypay.defense.gov/Pay/Allowances/BAH/">DoD BAH explanation</a> for how the allowance works. For the home search, use the <a href="/military-relocation/#installation-guides">installation-specific PCS guides</a>, compare <a href="/cibolo-schertz/">Schertz and Cibolo</a> with <a href="/new-braunfels/">New Braunfels</a>, or <a href="/contact/#book">book a relocation call with Cody</a>.</p>
+    </div></section>
+
     <!-- Installations -->
     <section class="section">
       <div class="container">
@@ -231,7 +242,7 @@ const lookupData = Object.fromEntries(allRows.map((r) => [r.grade, [r.withDeps, 
       <div class="container" style="text-align:center;max-width:700px;">
         <h2 style="color:#fff;">Make Your BAH <span class="accent">Work Harder</span></h2>
         <p style="color:#aaa;margin-bottom:2rem;">
-          I'm a retired Army First Sergeant and MRP-certified REALTOR®. Tell me your grade, your gate, and your report date — I'll show you the neighborhoods where your BAH covers the full house payment, and the VA loan moves that keep it that way.
+          I'm a retired Army First Sergeant and MRP-certified REALTOR®. Tell me your grade, your gate, and your report date — we can compare a property-specific housing budget with your confirmed allowance and lender estimate.
         </p>
         <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
           <a href="#contact" class="btn btn-primary">Start Your PCS Plan</a>

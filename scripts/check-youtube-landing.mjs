@@ -13,7 +13,7 @@ assert.doesNotMatch(html, /id="signup-popup"|data-signup-popup/);
 for (const name of readdirSync(root).filter(name => /^sitemap.*\.xml$/.test(name))) {
   assert.doesNotMatch(readFileSync(`${root}/${name}`, 'utf8'), /<loc>[^<]*\/lets-talk\/?<\/loc>/, `Campaign page found in ${name}`);
 }
-const headers = readFileSync(`${root}/_headers`, 'utf8');
+const headers = readFileSync(`${root}/_headers`, 'utf8').replaceAll('\r\n', '\n');
 for (const path of ['/lets-talk', '/lets-talk/']) assert.ok(headers.includes(`${path}\n  X-Robots-Tag: noindex, follow`));
 assert.doesNotMatch(readFileSync(`${root}/robots.txt`, 'utf8'), /Disallow:\s*\/lets-talk/);
 console.log('YouTube landing checks passed: noindex HTML and headers, excluded from sitemaps, TidyCal link and booking control present.');
