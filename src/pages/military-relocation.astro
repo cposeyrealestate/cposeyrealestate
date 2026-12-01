@@ -10,7 +10,7 @@ import { articleSchema, breadcrumbSchema, faqSchema } from '../lib/schema';
 import { bahGroups, formatUsd } from '../data/bah-2026';
 
 const pageTitle = 'PCS to JBSA | Military Relocation Guide for New Braunfels & Randolph AFB | Cody Posey';
-const pageDescription = 'PCSing to JBSA-Randolph, Fort Sam Houston, or Lackland? Your military relocation hub for New Braunfels, Schertz, and Cibolo — 2026 BAH rates, commute times, the VA loan process, and a PCS timeline from a retired Army First Sergeant and MRP-certified REALTOR®.';
+const pageDescription = 'PCS to JBSA? Compare New Braunfels, Schertz and San Antonio homes, BAH and gate routes with retired Army First Sergeant and REALTOR® Cody Posey.';
 
 const faqs = [
   {
@@ -19,15 +19,15 @@ const faqs = [
   },
   {
     q: 'What does 2026 BAH actually cover in the New Braunfels area?',
-    a: 'The 2026 JBSA rate for an E-5 with dependents is $1,869/month and an O-3 with dependents is $2,127/month. With current rates, that range covers the principal, interest, taxes, and insurance on homes roughly in the high-$200s to mid-$300s with a zero-down VA loan, depending on rate and tax district. Many military families in Schertz, Cibolo, and New Braunfels keep their full housing cost at or near BAH.',
+    a: 'Compare your confirmed allowance with a lender estimate for the actual property, then add taxes, insurance, HOA obligations, applicable assessments, utilities and maintenance. BAH alone does not establish a purchase price or guarantee that the full cost of a home will be covered. Use the JBSA BAH lookup and a property-specific budget together.',
   },
   {
     q: 'Do I need a down payment to buy near JBSA with a VA loan?',
-    a: 'No. The VA loan allows $0 down with no monthly mortgage insurance, and sellers can contribute toward your closing costs. The VA funding fee can be rolled into the loan — and it is waived entirely if you have a VA disability rating of 10% or more.',
+    a: 'A VA-backed purchase may allow no down payment and no monthly mortgage insurance, subject to eligibility, entitlement, appraisal and lender requirements. Closing costs can still apply. Funding-fee exemptions have specific VA eligibility rules; have your lender verify your status and cash needed to close.',
   },
   {
     q: 'Which towns have the shortest commute to JBSA-Randolph?',
-    a: 'Schertz and Cibolo are the closest — typically 10 to 20 minutes to the Randolph main gate. Garden Ridge runs about 20 minutes, and New Braunfels and Seguin are roughly 25 to 35 minutes. New Braunfels trades a slightly longer drive for Comal ISD schools, the rivers, and stronger long-term appreciation — that trade-off is exactly what I help families weigh.',
+    a: 'Start by comparing addresses in Schertz, Cibolo, Universal City, Garden Ridge and New Braunfels with your assigned gate and work location. Test the route at your expected travel time and include travel inside the installation. School assignments and future resale values should not be inferred from a city name.',
   },
   {
     q: 'What property tax benefits do veterans get in Texas?',
@@ -36,7 +36,7 @@ const faqs = [
 ];
 
 const pageSchema = [
-  articleSchema({ title: pageTitle, description: pageDescription, url: '/military-relocation/' }),
+  articleSchema({ title: pageTitle, description: pageDescription, url: '/military-relocation/', dateModified: '2026-11-30' }),
   breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Military Relocation / PCS to JBSA', url: '/military-relocation/' },
@@ -62,7 +62,7 @@ const commuteMatrix = [
 const vaSteps = [
   {
     title: 'Get Your Certificate of Eligibility (COE)',
-    desc: 'Pull it instantly through eBenefits/VA.gov, or your lender can request it for you in minutes. This confirms your entitlement — most veterans with 90+ days of active service qualify.',
+    desc: 'Request your COE through VA.gov or your lender. Service requirements vary; the COE establishes eligibility for the benefit, while lender approval also depends on the transaction and your financial circumstances.',
   },
   {
     title: 'Get Pre-Approved With a VA-Savvy Lender',
@@ -74,7 +74,7 @@ const vaSteps = [
   },
   {
     title: 'Make an Offer Built on VA Terms',
-    desc: 'I write offers that protect your earnest money around the VA appraisal and your orders. Sellers can contribute concessions — up to 4% under VA rules — toward your funding fee, rate buydown, or closing costs.',
+    desc: 'I write offers that protect your earnest money around the VA appraisal and your orders. Ask the lender to distinguish seller concessions from other allowable closing-cost payments and confirm the rules for your offer.',
   },
   {
     title: 'VA Appraisal, Inspection & Notice of Value',
@@ -82,7 +82,7 @@ const vaSteps = [
   },
   {
     title: 'Close — Even From Another Duty Station',
-    desc: 'The funding fee rolls into the loan (waived with a 10%+ VA disability rating). A power of attorney covers signing if you\'re mid-move. Typical VA closings here run about 30 days from contract.',
+    desc: 'Ask your lender whether financing the funding fee or an exemption applies. If you may sign remotely, have the lender and title company approve the signing arrangement in advance and confirm the actual closing schedule.',
   },
 ];
 
@@ -116,6 +116,7 @@ const veteranPosts = [
   title={pageTitle}
   description={pageDescription}
   schema={pageSchema}
+  modifiedTime="2026-11-30"
 >
   <Navbar />
   <main style="padding-top: 80px;">
@@ -204,12 +205,26 @@ const veteranPosts = [
       </div>
     </section>
 
+    <section class="section mr-section--alt" id="installation-guides"><div class="container">
+      <h2>Start your PCS home search with the assigned JBSA installation</h2>
+      <p>Your gate, work location and report schedule should shape the shortlist before a citywide price comparison. A route that fits Randolph can produce a very different day at Lackland.</p>
+      <h3>PCS to JBSA-Randolph</h3>
+      <p>Compare the <a href="/cibolo-schertz/">Schertz and Cibolo area guide</a>, <a href="/new-braunfels/">New Braunfels homes and relocation guide</a>, and <a href="/blog/universal-city-homes-near-jbsa-randolph-2026/">Universal City home-buying guide</a>. Check each address against the gate you will actually use.</p>
+      <h3>PCS to Lackland AFB</h3>
+      <p>Use the <a href="/blog/pcs-to-lackland-afb-south-san-antonio-neighborhoods-2026/">Lackland PCS neighborhood guide</a> and <a href="/blog/buying-home-near-lackland-afb-2026-commute-neighborhoods/">home-buying checklist near Lackland</a> to compare routes and housing options. Include travel inside the installation when testing the commute.</p>
+      <h3>PCS to Fort Sam Houston</h3>
+      <p>Start with the <a href="/blog/pcs-to-fort-sam-houston-neighborhoods-2026/">Fort Sam Houston neighborhood guide</a> and the <a href="/san-antonio/">San Antonio area guide</a>. Share the report location and your move date before narrowing the search.</p>
+      <p>Still waiting for orders? Read <a href="/blog/buying-home-before-pcs-orders-jbsa/">what to resolve before buying ahead of PCS orders</a>. If one buyer will be away, use the <a href="/blog/jbsa-remote-home-closing-without-spouse/">remote-closing planning guide</a>.</p>
+      <p><a href="/contact/#book" class="btn btn-primary">Book your JBSA relocation call</a></p>
+      <p>For benefit requirements, use the official <a href="https://www.va.gov/housing-assistance/home-loans/loan-types/purchase-loan/">VA purchase-loan guidance</a>, <a href="https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/">funding-fee and closing-cost rules</a>, and <a href="https://militarypay.defense.gov/Pay/Allowances/BAH/">DoD BAH guidance</a>.</p>
+    </div></section>
+
     <!-- BAH Table -->
     <section class="section">
       <div class="container">
         <div class="section-title" style="margin-bottom:2rem;">
           <h2>2026 BAH Rates — <span class="accent">San Antonio MHA</span></h2>
-          <p style="color:#555;">All four JBSA installations — Randolph, Fort Sam Houston, Lackland, and Camp Bullis — share one Military Housing Area, so your rate is the same regardless of gate. 2026 rates are down 2.9% from 2025, but if you were already assigned here, individual rate protection keeps you at your higher 2025 rate.</p>
+          <p style="color:#555;">All four JBSA installations — Randolph, Fort Sam Houston, Lackland, and Camp Bullis — share one Military Housing Area, so your rate is the same regardless of gate. Individual rate protection can apply when eligibility status remains unchanged; confirm your own allowance with your finance office rather than assuming a general year-over-year change applies to you.</p>
         </div>
         <div class="mr-table-wrap mr-table-wrap--narrow">
           <table class="mr-table">

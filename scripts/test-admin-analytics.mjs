@@ -84,7 +84,7 @@ test('unavailable custom form properties do not erase confirmed totals or page r
   assert.equal(node('leadCount').textContent,'0');
   assert.equal(node('inquiryCount').textContent,'—');
   assert.match(node('submissionFormsBody').innerHTML,/No inquiry count is inferred/);
-  assert.match(node('submissionPagesBody').innerHTML,/No confirmed submission pages/);
+  assert.match(node('submissionPagesBody').innerHTML,/No confirmed conversion pages/);
 });
 test('configured goal with no events renders a verified zero and percentage',async()=>{
   const {node}=await runReport({goal:true});
@@ -104,4 +104,23 @@ test('search failure keeps valid AI and conversion counts',async()=>{
   assert.match(node('searchChange').textContent,/unavailable/);
   assert.equal(node('aiVisits').textContent,'0');
   assert.equal(node('leadCount').textContent,'0');
+});
+
+
+test('confirmed embedded bookings are displayed separately from property inquiries', async () => {
+  const { node } = await runReport({ goal: true, formRows: [
+    { dimensions: ['tidycal-booking'], metrics: [2] },
+    { dimensions: ['contact'], metrics: [3] },
+    { dimensions: ['signup'], metrics: [4] },
+  ] });
+  assert.equal(node('bookingCount').textContent, '2');
+  assert.equal(node('inquiryCount').textContent, '3');
+  assert.match(node('submissionFormsBody').innerHTML, /Confirmed embedded consultation booking/);
+});
+
+test('missing goal and unavailable classifications never invent a booking count', async () => {
+  const missing = await runReport();
+  assert.equal(missing.node('bookingCount').textContent, '—');
+  const unavailable = await runReport({ goal: true, formFailure: true });
+  assert.equal(unavailable.node('bookingCount').textContent, '—');
 });

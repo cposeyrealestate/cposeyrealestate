@@ -50,7 +50,8 @@ export default defineConfig({
         !/^\/lets-talk\/?$/.test(new URL(page).pathname) &&
         !redirectSources.has(new URL(page).pathname.replace(/\/$/, '') || '/'),
       serialize(item) {
-        if (updatedGuides.has(new URL(item.url).pathname)) item.lastmod = new Date('2026-11-03T00:00:00Z');
+        if (['/new-braunfels/new-construction/', '/military-relocation/', '/military-relocation/bah-rates/'].includes(new URL(item.url).pathname)) item.lastmod = new Date('2026-11-30T00:00:00Z');
+        else if (updatedGuides.has(new URL(item.url).pathname)) item.lastmod = new Date('2026-11-03T00:00:00Z');
         const match = item.url.match(/\/blog\/([^/]+)\/?$/);
         if (match) {
           const lm = blogLastmod.get(match[1]);
