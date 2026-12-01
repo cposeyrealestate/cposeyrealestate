@@ -9,7 +9,7 @@
   "actualReleaseLocal": "2026-11-30T08:03:11.674-06:00",
   "buildOutcome": "success",
   "finalHead": "906d086f14e3aaa46719e61da334420383f44c94",
-  "verifiedAt": "2026-11-30T14:04:11.799Z",
+  "verifiedAt": "2026-11-30T14:10:15.228Z",
   "dateRaw": "2026-11-30T07:54:31-06:00",
   "displayDate": "November 30, 2026",
   "plannedTimestampNotActualRelease": true,
@@ -24,12 +24,12 @@
   "listings": [
     {
       "url": "https://cposeyrealestate.com/",
-      "position": 1,
+      "position": 2,
       "label": "Published November 30, 2026"
     },
     {
       "url": "https://cposeyrealestate.com/blog/",
-      "position": 1,
+      "position": 2,
       "label": "Published November 30, 2026"
     }
   ],

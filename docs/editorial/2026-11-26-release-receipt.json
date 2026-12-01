@@ -1,0 +1,39 @@
+{
+  "assignedDate": "2026-11-26",
+  "status": "published-and-verified",
+  "url": "https://cposeyrealestate.com/blog/new-survey-home-buyers-new-braunfels-bulverde/",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/46",
+  "merge": "f41e20c5ba896eae9c6842ea01d6aeeb603e4e79",
+  "build": "55cd1856-9e66-434f-8dd8-0ea6fd4bde38",
+  "actualReleaseTime": "2026-11-30T14:09:26.753Z",
+  "actualReleaseLocal": "2026-11-30T08:09:26.753-06:00",
+  "buildOutcome": "success",
+  "finalHead": "3fbd5f7e421f736a87987853b163537bee5a1376",
+  "verifiedAt": "2026-11-30T14:10:14.577Z",
+  "dateRaw": "2026-11-30T08:02:37-06:00",
+  "displayDate": "November 30, 2026",
+  "plannedTimestampNotActualRelease": true,
+  "dateModified": null,
+  "article": true,
+  "metadataCanonicalAuthor": true,
+  "image": true,
+  "sitemap": true,
+  "robots": true,
+  "faqCount": 4,
+  "faqSchemaMatches": true,
+  "listings": [
+    {
+      "url": "https://cposeyrealestate.com/",
+      "position": 1,
+      "label": "Published November 30, 2026"
+    },
+    {
+      "url": "https://cposeyrealestate.com/blog/",
+      "position": 1,
+      "label": "Published November 30, 2026"
+    }
+  ],
+  "releaseWasLate": true,
+  "searchDemand": "Exact-topic demand unverified; CSV has no matching rows and calendar windows are unknown. No market-volume claim.",
+  "overlap": "Relatedacreage/waterfront/recordscoverage; dedicatedresalesurveyacceptancedecisiondistinct."
+}
