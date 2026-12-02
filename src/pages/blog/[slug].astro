@@ -160,6 +160,7 @@ const formatActionStep = (step: string) =>
               {post.youtubeVideo && post.youtubeVideo.videoId && (
                 <Fragment>
                   <h2>Watch: {post.youtubeVideo.title || "Related Video"}</h2>
+                  {post.youtubeVideo.contextNote && <p>{post.youtubeVideo.contextNote}</p>}
                   <div class="video-embed" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1.5rem 0;">
                     <iframe
                       src={`https://www.youtube.com/embed/${post.youtubeVideo.videoId}`}

@@ -7,6 +7,7 @@
  */
 
 import seo from '../data/seo.json';
+import videoMetadata from '../data/video-metadata.json';
 
 const SITE = seo.site.url;
 const PERSON_ID = `${SITE}#person-cody-posey`;
@@ -333,7 +334,8 @@ export function videoObjectSchema(video: {
 }) {
   // Never substitute an article's publication date for a video's upload date.
   // Keep the player visible, but omit incomplete rich-result markup.
-  const uploadDate = cleanUploadDate(video.dateRaw);
+  const verified = videoMetadata[video.videoId as keyof typeof videoMetadata];
+  const uploadDate = cleanUploadDate(video.dateRaw || verified?.uploadDate);
   if (!uploadDate) return undefined;
   return {
     '@context': 'https://schema.org',
@@ -342,6 +344,7 @@ export function videoObjectSchema(video: {
     description: (video.description || video.title || 'Related video').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim().slice(0, 500) || undefined,
     thumbnailUrl: `https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`,
     uploadDate,
+    ...(verified?.durationSeconds && { duration: `PT${Math.floor(verified.durationSeconds / 60)}M${verified.durationSeconds % 60}S` }),
     embedUrl: `https://www.youtube.com/embed/${video.videoId}`,
     publisher: {
       '@type': 'RealEstateAgent',

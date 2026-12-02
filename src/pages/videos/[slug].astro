@@ -11,7 +11,7 @@ const url=VIDEO_ORIGIN+watchPath(video);
 const videoId=url+'#video';
 const schema=[{...videoObjectSchema({videoId:video.videoId,title:video.youtubeTitle,description:video.description,dateRaw:video.uploadDate}),'@id':videoId,url,duration:video.duration,mainEntityOfPage:{'@id':url+'#webpage'}},{'@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage',url,name:video.title,description:video.description,mainEntity:{'@id':videoId}},breadcrumbSchema([{name:'Home',url:'/'},{name:'Video guides',url:'/videos/'},{name:video.title,url:watchPath(video)}])];
 ---
-<Layout title={video.title+' | Watch with Cody Posey'} description={video.description} image={thumbnailUrl(video)} schema={schema} modifiedTime="2026-11-04" showSignupPopup={false}>
+<Layout title={video.title+' | Watch with Cody Posey'} description={video.description} image={thumbnailUrl(video)} schema={schema} modifiedTime={video.modifiedDate || "2026-11-04"} showSignupPopup={false}>
   <Navbar />
   <main class="watch-page">
     <div class="watch-container">

@@ -1,10 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import VideoFeature from '../../components/VideoFeature.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import ParallaxBanner from '../../components/ParallaxBanner.astro';
 import ContactForm from '../../components/ContactForm.astro';
-import { placeSchema, collectionPageSchema, breadcrumbSchema, faqSchema, videoObjectSchema } from '../../lib/schema';
+import { placeSchema, collectionPageSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
 
 const pageTitle = 'New Braunfels, TX Homes for Sale | 2026 Relocation Guide';
 const pageDescription = 'New Braunfels, TX homes for sale — prices, schools, commute times, and neighborhoods. Your 2026 Texas Hill Country relocation guide from Cody Posey, REALTOR®.';
@@ -50,12 +51,6 @@ const pageSchema = [
     { name: 'New Braunfels', url: '/new-braunfels/' },
   ]),
   faqSchema(faqs),
-  videoObjectSchema({
-    videoId: 'muIh_dwmG1U',
-    title: "Why People Are Moving this San Antonio Texas Community (INSANE Homes for Less)",
-    description: 'Watch the featured community video on Cody Posey’s New Braunfels area guide.',
-    dateRaw: '2026-09-19T08:00:02-07:00',
-  }),
 ];
 ---
 
@@ -102,19 +97,7 @@ const pageSchema = [
           </div>
         </div>
         <p class="nb-stats__note">Population per World Population Review 2026 estimate; home prices per Realtor.com market data — as of Sept 2026.</p>
-        <div class="nb-video">
-          <h2>Watch: Why People Are Moving this San Antonio Texas Community (INSANE Homes for Less)</h2>
-          <div class="nb-video__frame">
-            <iframe
-              src="https://www.youtube.com/embed/muIh_dwmG1U"
-              title="Why People Are Moving this San Antonio Texas Community (INSANE Homes for Less)"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              loading="lazy"
-            ></iframe>
-          </div>
-          <p><a href="/videos/vintage-oaks-new-braunfels-tour/">Watch on the dedicated video page with transcript →</a></p>
-        </div>
+        <div class="nb-video"><VideoFeature videoId="KTrDObHZaKk" heading="Watch: A citywide New Braunfels map tour" title="New Braunfels Map Tour and Relocation Overview" description="Compare the wider New Braunfels area before narrowing your search to one neighborhood. This citywide map tour was recorded June 16, 2026." note="Community plans, prices and availability discussed in the recording need a current check for your move." headingLevel={2} /></div>
       </div>
     </section>
 
@@ -309,6 +292,7 @@ const pageSchema = [
       </div>
     </section>
 
+    <section class="section"><div class="container"><VideoFeature videoId="muIh_dwmG1U" heading="Neighborhood spotlight: Vintage Oaks" title="Vintage Oaks, New Braunfels: Community and Home Tour" description="See a specific Vintage Oaks home and community setting in Cody’s September 19, 2026 tour." watchPath="/videos/vintage-oaks-new-braunfels-tour/" note="This is a neighborhood and property example. Ask for current availability and terms." headingLevel={2} /><p><a href="/new-braunfels/neighborhoods/vintage-oaks/">Explore the Vintage Oaks buyer guide</a> or <a href="/videos/veramendi-new-braunfels-community-tour/">watch the newer Veramendi community tour</a>.</p></div></section>
   </main>
   <ParallaxBanner image="/images/areas/new-braunfels.jpg" alt="New Braunfels, Texas" />
 

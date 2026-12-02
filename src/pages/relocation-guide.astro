@@ -1,12 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import VideoFeature from '../components/VideoFeature.astro';
 import Navbar from '../components/Navbar.astro';
 import ShortAnswer from '../components/ShortAnswer.astro';
 import ContactForm from '../components/ContactForm.astro';
 import LeadGate from '../components/LeadGate.astro';
 import Footer from '../components/Footer.astro';
 import ParallaxBanner from '../components/ParallaxBanner.astro';
-import VideoEmbed from '../components/VideoEmbed.astro';
 import { articleSchema, breadcrumbSchema } from '../lib/schema';
 
 const pageTitle = 'New Braunfels Relocation Guide | Moving to the Hill Country | Cody Posey';
@@ -250,20 +250,7 @@ const movingChecklist = [
       </div>
     </section>
 
-    <!-- Video -->
-    <section class="section">
-      <div class="container">
-        <div class="section-title">
-          <h2>Watch: The REAL Cost of <span class="accent">Moving Here</span></h2>
-        </div>
-        <VideoEmbed
-          videoId="VdTs4o_08Cc"
-          title="Moving to Texas New Braunfels? Here's the REAL Cost in 2026"
-          description="What it really costs to relocate to New Braunfels in 2026 — home prices, property taxes, utilities, and insurance, with real monthly numbers."
-          uploadDate="2026-05-18"
-        />
-      </div>
-    </section>
+    <section class="section"><div class="container"><VideoFeature videoId="TwLRkYdraZQ" heading="Watch: Housing costs beyond the home price" title="San Antonio Cost of Living: Housing Budget Beyond the Price" description="Cody’s September 26, 2026 discussion of insurance, taxes, utilities and community expenses across the San Antonio area." watchPath="/videos/san-antonio-cost-of-living/" note="Examples reflect the recording date. Get address-specific quotes and professional confirmation of insurance, taxes and financing." headingLevel={2} /><VideoFeature videoId="umXIVV7S4fU" heading="Watch: Common questions before moving to San Antonio" title="Moving to San Antonio: Ten Relocation Questions" description="Use Cody’s October 15, 2026 FAQ recording to organize the questions for your personal move plan." watchPath="/videos/moving-to-san-antonio-faq/" headingLevel={2} /></div></section>
 
     <ParallaxBanner image="/images/generated/comal-river.webp" />
 

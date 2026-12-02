@@ -13,6 +13,9 @@ const blogLastmod = new Map(
     .filter(([, v]) => v),
 );
 
+const watchLastmod = new Map(JSON.parse(readFileSync(new URL('./src/data/watch-videos.json', import.meta.url), 'utf8')).map(video => [`/videos/${video.slug}/`, video.modifiedDate || '2026-11-04']));
+const videoUpdatedPages = new Set(['/videos/', '/san-antonio/', '/san-antonio/neighborhoods/', '/new-braunfels/', '/bulverde/', '/seguin/', '/relocation-guide/', '/new-braunfels/neighborhoods/veramendi/', '/new-braunfels/neighborhoods/vintage-oaks/']);
+
 const updatedGuides = new Set([
   '/home-value/', '/new-braunfels/new-construction/', '/new-braunfels/neighborhoods/',
   ...['veramendi', 'mayfair', 'vintage-oaks', 'river-chase'].map(slug => `/new-braunfels/neighborhoods/${slug}/`),
@@ -50,7 +53,9 @@ export default defineConfig({
         !/^\/lets-talk\/?$/.test(new URL(page).pathname) &&
         !redirectSources.has(new URL(page).pathname.replace(/\/$/, '') || '/'),
       serialize(item) {
-        if (['/new-braunfels/new-construction/', '/military-relocation/', '/military-relocation/bah-rates/'].includes(new URL(item.url).pathname)) item.lastmod = new Date('2026-11-30T00:00:00Z');
+        if (videoUpdatedPages.has(new URL(item.url).pathname)) item.lastmod = new Date('2026-12-02T00:00:00Z');
+        else if (watchLastmod.has(new URL(item.url).pathname)) item.lastmod = new Date(watchLastmod.get(new URL(item.url).pathname));
+        else if (['/new-braunfels/new-construction/', '/military-relocation/', '/military-relocation/bah-rates/'].includes(new URL(item.url).pathname)) item.lastmod = new Date('2026-11-30T00:00:00Z');
         else if (updatedGuides.has(new URL(item.url).pathname)) item.lastmod = new Date('2026-11-03T00:00:00Z');
         const match = item.url.match(/\/blog\/([^/]+)\/?$/);
         if (match) {

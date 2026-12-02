@@ -25,7 +25,7 @@ test('each video has one unique watch URL and verified-format metadata',()=>{
 });
 test('video sitemap lists only watch pages, not guide embeds or homepage backgrounds',()=>{
   const xml=videoSitemap(videos);
-  assert.equal((xml.match(/<loc>/g)||[]).length,2);
+  assert.equal((xml.match(/<loc>/g)||[]).length,videos.length);
   for(const video of videos)assert.ok(xml.includes('<loc>https://cposeyrealestate.com'+watchPath(video)+'</loc>'));
   assert.ok(!xml.includes('hero-'));
   assert.ok(!xml.includes('<loc>https://cposeyrealestate.com/bulverde/</loc>'));
