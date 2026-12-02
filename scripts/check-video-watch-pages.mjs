@@ -25,4 +25,4 @@ for(const video of videos){
   assert.ok(sitemap.includes('<loc>'+url+'</loc>'));assert.ok(sitemap.includes('<video:player_loc>'+playerUrl(video)+'</video:player_loc>'));assert.ok(sitemap.includes('<video:title>'+xmlEscape(video.youtubeTitle)+'</video:title>'));
   assert.ok(readFileSync(root+'/sitemap-0.xml','utf8').includes(url));
 }
-console.log('Verified two dedicated watch pages, primary players, transcripts, video metadata, and sitemap discovery.');
+console.log(`Verified ${videos.length} dedicated watch pages, primary players, transcripts, video metadata, and sitemap discovery.`);

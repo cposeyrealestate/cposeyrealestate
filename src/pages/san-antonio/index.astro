@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import VideoFeature from '../../components/VideoFeature.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import ParallaxBanner from '../../components/ParallaxBanner.astro';
@@ -43,11 +44,6 @@ const pageSchema = [
     { name: 'San Antonio', url: '/san-antonio/' },
   ]),
   faqSchema(faqs),
-  videoObjectSchema({
-    videoId: 'B12VHEaZZ1U',
-    title: '10 Pros and Cons of Living in San Antonio Texas [2026]',
-    description: 'The honest pros and cons of living in San Antonio, Texas in 2026 — from a retired Army First Sergeant and REALTOR based in New Braunfels.',
-  }),
   videoObjectSchema({
     videoId: 'EoNdYynrO2U',
     title: "If I were Moving to San Antonio Texas AGAIN, I'd Move Here",
@@ -109,18 +105,7 @@ const pageSchema = [
           </div>
         </div>
         <p class="sa-stat__note">Population: 2025 Census estimate via Wikipedia. Median list price: Realtor.com September 2026 monthly housing trends, San Antonio–New Braunfels metro. JBSA: Fort Sam Houston, Lackland AFB, Randolph AFB.</p>
-        <div class="sa-video">
-          <h3>Watch: 10 Pros and Cons of Living in San Antonio Texas [2026]</h3>
-          <div class="sa-video__frame">
-            <iframe
-              src="https://www.youtube.com/embed/B12VHEaZZ1U"
-              title="10 Pros and Cons of Living in San Antonio Texas [2026]"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              loading="lazy"
-            ></iframe>
-          </div>
-        </div>
+        <div class="sa-video"><VideoFeature videoId="EaIuYhpxU30" heading="Watch: Compare seven San Antonio-area corridors" title="San Antonio Area Map Tour: Compare Seven Places to Live" description="Start with your work destination and the part of the metro that fits your daily life. Cody compares San Antonio-area corridors in this November 28, 2026 map tour." watchPath="/videos/san-antonio-areas-map-tour/" note="Recorded examples are a starting point; test the route for the actual address and travel time." headingLevel={3} /></div>
       </div>
     </section>
 
@@ -387,6 +372,7 @@ const pageSchema = [
       </div>
     </section>
 
+    <section class="section"><div class="container"><h2>More perspectives on living in San Antonio</h2><VideoFeature videoId="B12VHEaZZ1U" heading="San Antonio pros and cons" title="10 Pros and Cons of Living in San Antonio Texas [2026]" description="Cody’s September 5, 2026 discussion of everyday life and regional tradeoffs." headingLevel={3} /><p><a href="/videos/san-antonio-neighborhoods-comparison/">Compare seven individual communities with the full video and transcript</a>, or <a href="/videos/moving-to-san-antonio-faq/">watch the relocation FAQ</a>.</p></div></section>
   </main>
   <ParallaxBanner image="/images/areas/san-antonio.jpg" alt="The Alamo, San Antonio, Texas" position="center 55%" />
 

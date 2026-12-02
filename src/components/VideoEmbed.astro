@@ -10,6 +10,7 @@
  */
 import seo from '../data/seo.json';
 import { cleanUploadDate } from '../lib/schema';
+import videoMetadata from '../data/video-metadata.json';
 
 export interface Props {
   videoId: string;
@@ -23,7 +24,8 @@ const { videoId, title, description = '', uploadDate: rawUploadDate } = Astro.pr
 // A bare date is expanded to local midnight (America/Chicago) — Google
 // requires a full datetime for uploadDate. Anything else invalid is dropped
 // so GSC never sees a bad value — the player still renders either way.
-const uploadDate = cleanUploadDate(rawUploadDate);
+const verified = videoMetadata[videoId as keyof typeof videoMetadata];
+const uploadDate = cleanUploadDate(rawUploadDate || verified?.uploadDate);
 
 const schema = {
   '@context': 'https://schema.org',
@@ -32,6 +34,7 @@ const schema = {
   description: description || title,
   thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
   ...(uploadDate && { uploadDate }),
+  ...(verified?.durationSeconds && { duration: `PT${Math.floor(verified.durationSeconds / 60)}M${verified.durationSeconds % 60}S` }),
   embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}`,
   author: {
     '@type': 'Person',

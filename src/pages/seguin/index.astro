@@ -4,7 +4,7 @@ import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import VideoEmbed from '../../components/VideoEmbed.astro';
-import { placeSchema, articleSchema, collectionPageSchema, breadcrumbSchema, faqSchema, videoObjectSchema } from '../../lib/schema';
+import { placeSchema, articleSchema, collectionPageSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
 
 const sgTitle = 'Seguin, TX Homes for Sale | 2026 Relocation Guide';
 const sgDescription = 'Seguin, TX homes for sale: median ~$289K, 35 min to San Antonio, Guadalupe River living. Explore neighborhoods, schools, commute, and honest 2026 cost data.';
@@ -54,11 +54,6 @@ const pageSchema = [
     { name: 'Seguin', url: '/seguin/' },
   ]),
   faqSchema(faqs),
-  videoObjectSchema({
-    videoId: 'mEOheFhazEQ',
-    title: 'Why are So Many People Flocking to this San Antonio Suburb?',
-    description: 'Why so many people are moving to Seguin, Texas — affordability, growth, and the tradeoffs, from a retired Army First Sergeant and REALTOR.',
-  }),
 ];
 ---
 
@@ -104,18 +99,7 @@ const pageSchema = [
           </div>
         </div>
         <p class="seg-stats__note">Stats verified as of Sept 2026. Population: U.S. Census Bureau 2024 annual estimate; Seguin ranked the fastest-growing city in the San Antonio metro. Price: Sept 2026 market data; typical sold range $208K-$414K (Aug 2026).</p>
-        <div class="seg-video">
-          <h2>Watch: Why are So Many People Flocking to this San Antonio Suburb?</h2>
-          <div class="seg-video__frame">
-            <iframe
-              src="https://www.youtube.com/embed/mEOheFhazEQ"
-              title="Why are So Many People Flocking to this San Antonio Suburb?"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              loading="lazy"
-            ></iframe>
-          </div>
-        </div>
+
       </div>
     </section>
 
@@ -163,8 +147,8 @@ const pageSchema = [
           <a href="/seguin/neighborhoods/" class="btn btn-primary">All Seguin Neighborhoods</a>
         </div>
         <div class="section-title" style="margin-top: 3rem;">
-          <h2>Watch: New Construction in <span class="accent">Seguin</span></h2>
-          <p>What new builds buy you on this side of the Guadalupe</p>
+          <h2>Watch: Meadows at Mill Creek in <span class="accent">Seguin</span></h2>
+          <p>A May 13, 2026 Perry Homes community example. Confirm current inventory, pricing and builder offers.</p>
         </div>
         <VideoEmbed
           videoId="mEOheFhazEQ"

@@ -4,7 +4,7 @@ import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import data from '../../data/portfolio.json';
-import { listingSchema, breadcrumbSchema } from '../../lib/schema';
+import { listingSchema, breadcrumbSchema, videoObjectSchema } from '../../lib/schema';
 
 export function getStaticPaths() {
   // Past sales keep their detail page when they were self-hosted listings —
@@ -55,6 +55,7 @@ const photos = listing.gallery && listing.gallery.length > 0 ? listing.gallery :
 const pageUrl = `/portfolio/${listing.slug}/`;
 const pageSchema = [
   listingSchema({ ...listing, url: pageUrl }),
+  ...(listing.youtubeId ? [videoObjectSchema({ videoId: listing.youtubeId, title: `Video tour of ${listing.address}`, description: `Cody Posey's recorded property tour of ${listing.address}, ${listing.city}. Check the page for the property's current listing status.` })] : []),
   breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Portfolio', url: '/portfolio/' },

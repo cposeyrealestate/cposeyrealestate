@@ -1,0 +1,24 @@
+---
+import VideoEmbed from './VideoEmbed.astro';
+interface Props {
+  videoId: string;
+  heading: string;
+  title: string;
+  description: string;
+  note?: string;
+  watchPath?: string;
+  headingLevel?: 2 | 3;
+}
+const { videoId, heading, title, description, note, watchPath, headingLevel = 2 } = Astro.props;
+const Heading = headingLevel === 3 ? 'h3' : 'h2';
+---
+<div class="video-feature">
+  <Heading>{heading}</Heading>
+  <p>{description}</p>
+  <VideoEmbed videoId={videoId} title={title} description={description} />
+  {note && <p class="video-feature__note">{note}</p>}
+  {watchPath && <p><a href={watchPath}>Watch with the full transcript →</a></p>}
+</div>
+<style>
+  .video-feature{max-width:900px;margin:2.5rem auto}.video-feature p{line-height:1.8}.video-feature h2,.video-feature h3{font-size:clamp(1.2rem,2.5vw,1.65rem);line-height:1.4}.video-feature__note{font-size:.9rem}.video-feature a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+</style>
