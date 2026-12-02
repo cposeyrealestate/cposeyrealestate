@@ -1,0 +1,42 @@
+{
+  "assignedDate": "2026-12-01",
+  "status": "published-and-verified",
+  "url": "https://cposeyrealestate.com/blog/pcsing-away-jbsa-sell-home-or-rent/",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/48",
+  "merge": "3f3a7f6d7bfe188db5e63cec4f35d3c335fa5508",
+  "build": "9e9d457d-44ec-4c19-9004-5c676d746f92",
+  "actualReleaseTime": "2026-12-01T15:13:31.275Z",
+  "actualReleaseLocal": "2026-12-01T09:13:31.275-06:00",
+  "buildOutcome": "success",
+  "finalHead": "2bef35c384e3403d06455af372d114e5ac61895f",
+  "tests": 54,
+  "priorRecordsPreserved": 167,
+  "totalPosts": 168,
+  "verifiedAt": "2026-12-01T15:13:46.820Z",
+  "dateRaw": "2026-12-01T09:05:18-06:00",
+  "displayDate": "December 1, 2026",
+  "plannedTimestampNotActualRelease": true,
+  "dateModified": null,
+  "article": true,
+  "metadataCanonicalAuthor": true,
+  "image": true,
+  "sitemap": true,
+  "robots": true,
+  "faqCount": 4,
+  "faqSchemaMatches": true,
+  "listings": [
+    {
+      "url": "https://cposeyrealestate.com/",
+      "position": 1,
+      "label": "Published December 1, 2026"
+    },
+    {
+      "url": "https://cposeyrealestate.com/blog/",
+      "position": 1,
+      "label": "Published December 1, 2026"
+    }
+  ],
+  "releaseWasLate": true,
+  "searchDemand": "Exact-topic demand unverified; CSV has no matching rows and calendar windows are unknown. No market-volume claim.",
+  "overlap": "Related VAentitlement/IRRRL/BAH mentions; outgoingPCS rental operating decision distinct."
+}
