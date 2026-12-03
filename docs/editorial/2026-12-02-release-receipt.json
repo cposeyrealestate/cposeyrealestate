@@ -1,0 +1,42 @@
+{
+  "assignedDate": "2026-12-02",
+  "status": "published-and-verified",
+  "url": "https://cposeyrealestate.com/blog/private-road-maintenance-bulverde-new-braunfels/",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/50",
+  "merge": "effd1c554eee776185912ed7e3a0111c2f569a75",
+  "build": "b8cd7ffa-455a-4534-a845-4864627484a2",
+  "actualReleaseTime": "2026-12-02T13:57:07.372Z",
+  "actualReleaseLocal": "2026-12-02T07:57:07.372-06:00",
+  "buildOutcome": "success",
+  "finalHead": "f399efe198006af4a5db1d90a1defb74cb1d73d6",
+  "tests": 54,
+  "priorRecordsPreserved": 168,
+  "totalPosts": 169,
+  "verifiedAt": "2026-12-02T13:58:02.595Z",
+  "dateRaw": "2026-12-02T07:47:02-06:00",
+  "displayDate": "December 2, 2026",
+  "plannedTimestampNotActualRelease": true,
+  "dateModified": null,
+  "article": true,
+  "metadataCanonicalAuthor": true,
+  "image": true,
+  "sitemap": true,
+  "robots": true,
+  "faqCount": 4,
+  "faqSchemaMatches": true,
+  "listings": [
+    {
+      "url": "https://cposeyrealestate.com/",
+      "position": 1,
+      "label": "Published December 2, 2026"
+    },
+    {
+      "url": "https://cposeyrealestate.com/blog/",
+      "position": 1,
+      "label": "Published December 2, 2026"
+    }
+  ],
+  "releaseWasLate": true,
+  "searchDemand": "Exact-topic demand unverified; CSV has no matching rows and calendar windows are unknown. No market-volume claim.",
+  "overlap": "Related acreage/HOA/Fischer road mentions; dedicated maintenance-document and cost decision distinct."
+}
