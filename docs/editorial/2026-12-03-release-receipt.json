@@ -1,0 +1,39 @@
+{
+  "assignedDate": "2026-12-03",
+  "status": "published-and-verified",
+  "url": "https://cposeyrealestate.com/blog/new-construction-floor-plan-furniture-fit-cibolo-schertz/",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/52",
+  "merge": "1d6ca75363fcf7d4a94eee06102189a6f9a01b5a",
+  "build": "6f62b62d-6492-4601-b928-1d3f95a0b5f8",
+  "actualReleaseTime": "2026-12-03T19:11:59.298Z",
+  "actualReleaseLocal": "2026-12-03T13:11:59.298-06:00",
+  "buildOutcome": "success",
+  "finalHead": "a0cb95da2c00b238385eb145bb7867e08fc6663e",
+  "verifiedAt": "2026-12-03T20:11:20.326Z",
+  "dateRaw": "2026-12-03T13:02:28-06:00",
+  "displayDate": "December 3, 2026",
+  "plannedTimestampNotActualRelease": true,
+  "dateModified": null,
+  "article": true,
+  "metadataCanonicalAuthor": true,
+  "image": true,
+  "sitemap": true,
+  "robots": true,
+  "faqCount": 4,
+  "faqSchemaMatches": true,
+  "listings": [
+    {
+      "url": "https://cposeyrealestate.com/",
+      "position": 1,
+      "label": "Published December 3, 2026"
+    },
+    {
+      "url": "https://cposeyrealestate.com/blog/",
+      "position": 1,
+      "label": "Published December 3, 2026"
+    }
+  ],
+  "releaseWasLate": true,
+  "searchDemand": "Exact-topic demand unverified; CSV has no matching rows and calendar windows are unknown. No market-volume claim.",
+  "overlap": "Related staging/downsizing coverage has different reader and decision; selected buyer floor-plan fit scope."
+}

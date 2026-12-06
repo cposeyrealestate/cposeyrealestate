@@ -1,0 +1,39 @@
+{
+  "assignedDate": "2026-12-04",
+  "status": "published-and-verified",
+  "url": "https://cposeyrealestate.com/blog/moving-to-canyon-lake-tx-2026-checklist/",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/53",
+  "merge": "27ba6d66e2bd41455b6da90a33974f2c2b7ef19b",
+  "build": "f579c196-a607-4eaa-bc27-713e6dc05001",
+  "actualReleaseTime": "2026-12-04T14:33:30.304Z",
+  "actualReleaseLocal": "2026-12-04T08:33:30.304-06:00",
+  "buildOutcome": "success",
+  "finalHead": "8ba18f23fe592017d65458e8badf33d0ef3dd99e",
+  "verifiedAt": "2026-12-05T05:45:40.318Z",
+  "dateRaw": "2026-10-30T05:58:35",
+  "displayDate": "October 30, 2026",
+  "plannedTimestampNotActualRelease": true,
+  "dateModified": "2026-12-04T08:16:12-06:00",
+  "article": true,
+  "metadataCanonicalAuthor": true,
+  "image": true,
+  "sitemap": true,
+  "robots": true,
+  "faqCount": 5,
+  "faqSchemaMatches": true,
+  "listings": [
+    {
+      "url": "https://cposeyrealestate.com/",
+      "position": 1,
+      "label": "Updated December 4, 2026"
+    },
+    {
+      "url": "https://cposeyrealestate.com/blog/",
+      "position": 1,
+      "label": "Updated December 4, 2026"
+    }
+  ],
+  "releaseWasLate": true,
+  "searchDemand": "Exact-topic demand unverified; CSV has no matching rows and calendar windows are unknown. No market-volume claim.",
+  "overlap": "Substantial October30 dock intent; user-approved existingURLrefresh, originaldatepreserved."
+}
