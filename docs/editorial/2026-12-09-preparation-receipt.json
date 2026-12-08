@@ -24,5 +24,6 @@
   ],
   "earliestMerge": "2026-12-09T06:00:00-06:00",
   "dateRaw": "2026-12-09T06:00:00-06:00",
-  "dateRawIsPlanned": true
+  "dateRawIsPlanned": true,
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/60"
 }

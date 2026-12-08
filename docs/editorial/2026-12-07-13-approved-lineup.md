@@ -15,3 +15,5 @@ No selection afterDecember13. Recheck all remaining topics against six-month int
 December8 trigger2026-12-08T23:00:07.290Z =17:00:07CST, late for4AMprep/6AMrelease. No assigned dates moved; preparation does not merge.
 
 December8 prepared PR59 https://github.com/cposeyrealestate/cposeyrealestate/pull/59 . Local checks pass; both final-head GitHub checks required. No production merge in preparation.
+
+December9 advance PR60 https://github.com/cposeyrealestate/cposeyrealestate/pull/60 is STACKED on PR59. After59 publishes, retarget60 to master and integrate/revalidate, do not merge60 into59branch. Earliest releaseDecember9 06:00CST.
