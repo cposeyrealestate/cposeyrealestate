@@ -1,0 +1,39 @@
+{
+  "assignedDate": "2026-12-07",
+  "status": "published-and-verified",
+  "url": "https://cposeyrealestate.com/blog/texas-homeowners-insurance-cost-2026/",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/58",
+  "mergeCommit": "1494dced229b021a0cabfe72de67f48adabbe432",
+  "productionBuild": "79e6f10e-287b-464e-b774-25b2bdcf7e6f",
+  "productionSucceededAt": "2026-12-07T18:26:30.569Z",
+  "productionSucceededCentral": "2026-12-07T12:26:30.569-06:00",
+  "verifiedAt": "2026-12-08T23:23:07.308Z",
+  "dateRaw": "2026-10-13T05:58:47",
+  "displayDate": "October 13, 2026",
+  "dateModified": "2026-12-07T12:21:11-06:00",
+  "article": true,
+  "metadataCanonicalAuthor": true,
+  "image": true,
+  "sitemap": true,
+  "robots": true,
+  "faqCount": 5,
+  "faqSchemaMatches": true,
+  "listings": [
+    {
+      "url": "https://cposeyrealestate.com/",
+      "position": 1,
+      "label": "Updated December 7, 2026"
+    },
+    {
+      "url": "https://cposeyrealestate.com/blog/",
+      "position": 1,
+      "label": "Updated December 7, 2026"
+    }
+  ],
+  "releaseWasLate": true,
+  "searchDemand": "Exact-topic demand unverified; CSV has no matching rows and calendar windows are unknown. No market-volume claim.",
+  "overlap": "Approved same-URL insurance quote comparison refresh; original October13 publication date preserved.",
+  "originalPublishedDatePreserved": true,
+  "metadataTimeSeparateFromDeployment": true,
+  "reconciliationOnly": true
+}

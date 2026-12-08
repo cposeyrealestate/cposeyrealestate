@@ -1,0 +1,44 @@
+{
+  "assignedDate": "2026-12-08",
+  "status": "published-and-verified",
+  "treatment": "existing-URL hub refresh",
+  "url": "https://cposeyrealestate.com/military-relocation/lackland-afb/",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/59",
+  "mergeCommit": "e9f565c5e1710d9ec96f881e8fab10f4b64de3e2",
+  "finalHead": "9c8eaaf5c081f89985c7e6aa6e376906c23800fa",
+  "productionBuild": "1db2acec-b5fe-443f-8317-34e25de66205",
+  "productionSucceededAt": "2026-12-08T23:25:33.826Z",
+  "productionSucceededCentral": "2026-12-08T17:25:33.826-06:00",
+  "publisherTrigger": "2026-12-08T23:20:37.642Z",
+  "currentHeadChecks": {
+    "validate": "success",
+    "Workers Builds: cposeyrealestate": "success"
+  },
+  "verifiedAt": "2026-12-08T23:26:05.846Z",
+  "dateModified": "2026-12-08T17:21:08-06:00",
+  "originalPublishedDate": "Not present on original hub; not invented",
+  "publishedDatePreserved": true,
+  "article": true,
+  "metadataCanonicalAuthor": true,
+  "image": true,
+  "sitemap": true,
+  "robots": true,
+  "faqCount": 4,
+  "faqSchemaMatches": true,
+  "listings": [
+    {
+      "url": "https://cposeyrealestate.com/",
+      "position": 1,
+      "label": "Updated December 8, 2026"
+    },
+    {
+      "url": "https://cposeyrealestate.com/blog/",
+      "position": 1,
+      "label": "Updated December 8, 2026"
+    }
+  ],
+  "releaseWasLate": true,
+  "searchDemand": "Exact-topic quantitative demand unverified; disclosed under standing authorization.",
+  "overlap": "Approved same-URL hub refresh; no duplicate blog URL; all172 blog objects unchanged.",
+  "sourceLimits": "Operator verified through web despite direct403; direct JBSA/AF pages inaccessible; no waitlist/RPP guarantee."
+}

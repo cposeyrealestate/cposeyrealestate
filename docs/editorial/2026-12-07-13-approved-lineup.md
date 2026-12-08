@@ -17,3 +17,9 @@ December8 trigger2026-12-08T23:00:07.290Z =17:00:07CST, late for4AMprep/6AMrelea
 December8 prepared PR59 https://github.com/cposeyrealestate/cposeyrealestate/pull/59 . Local checks pass; both final-head GitHub checks required. No production merge in preparation.
 
 December9 advance PR60 https://github.com/cposeyrealestate/cposeyrealestate/pull/60 is STACKED on PR59. After59 publishes, retarget60 to master and integrate/revalidate, do not merge60 into59branch. Earliest releaseDecember9 06:00CST.
+
+
+## December8 publication reconciliation
+December7 insurance PR58 was publicly reverified December8 17:23CST; exact production79e6f10e-287b-464e-b774-25b2bdcf7e6f succeeded December7 12:26:30CST, late. OriginalOctober13 date preserved; five matching FAQs and both newest UpdatedDecember7cards verified before today release. Receipt2026-12-07-release-receipt.json. No duplicate release.
+December8 Lackland hub PR59 merged e9f565c5e1710d9ec96f881e8fab10f4b64de3e2 after both final-head checks passed9c8eaaf5c081f89985c7e6aa6e376906c23800fa. Exact production1db2acec-b5fe-443f-8317-34e25de66205 succeeded December8 17:25:33.826CST, late; public verified17:26:05CST. SameURL /military-relocation/lackland-afb/, true premerge dateModified17:21:08CST; no fabricated original publication timestamp. Metadata/canonical/Codybyline/image/sitemap/robots/four matching FAQs and FIRST UpdatedDecember8cardsBOTHlistings verified. Receipt2026-12-08-release-receipt.json. All172blog objects unchanged. Earlier ready/unmerged status is resolved; do not repeat.
+December9 PR60 retargeted to master and integrated the published December8 master. Revalidating; no longer stacked on unmerged59. NEVERmerge beforeDecember9 06:00CST. Planned06:00dateRaw notactualdeployment; updatehonestlyiflate. Both ongoing4AM/6AMAmericaChicago schedules remainACTIVEindefinitely.

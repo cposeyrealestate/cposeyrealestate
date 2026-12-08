@@ -1,10 +1,10 @@
 {
   "assignedDate": "2026-12-09",
-  "status": "advance-prepared-local-validation-passed-final-github-checks-pending",
+  "status": "master-integrated-revalidating",
   "url": "https://cposeyrealestate.com/blog/new-braunfels-home-irrigation-buyer-checklist/",
   "published": false,
   "basePR": 59,
-  "baseBranch": "codex/lackland-report-date-refresh-2026-12-08",
+  "baseBranch": "master",
   "baseHead": "8de235b6a711befa663838f691f8f8d5998eead0",
   "checks": [
     "build",
@@ -19,11 +19,12 @@
   ],
   "limitations": [
     "exact-topic quantitative demand unverified",
-    "NBU stage is December8 snapshot; recheck release",
-    "stacked on59; publisher must retarget master after59publishes and revalidate"
+    "NBU stage is December8 snapshot; recheck release"
   ],
   "earliestMerge": "2026-12-09T06:00:00-06:00",
   "dateRaw": "2026-12-09T06:00:00-06:00",
   "dateRawIsPlanned": true,
-  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/60"
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/60",
+  "integratedMaster": "e9f565c5e1710d9ec96f881e8fab10f4b64de3e2",
+  "basePR59Published": true
 }
