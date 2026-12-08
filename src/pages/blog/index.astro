@@ -5,10 +5,10 @@ import Footer from '../../components/Footer.astro';
 import blogPosts from '../../data/blog-posts.json';
 import { breadcrumbSchema } from '../../lib/schema';
 import seo from '../../data/seo.json';
-import { recentPosts, blogCardDate } from '../../lib/blog-listing';
+import { postsAndGuides, blogCardDate, blogCardUrl } from '../../lib/blog-listing';
 
 const POSTS_PER_PAGE = 12;
-const posts = recentPosts(blogPosts);
+const posts = postsAndGuides(blogPosts);
 const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
 
 // Blog index schema: a Blog entity that lists the most recent posts.
@@ -22,9 +22,9 @@ const blogSchema = {
   url: 'https://cposeyrealestate.com/blog/',
   publisher: { '@id': `${seo.site.url}#business` },
   blogPost: posts.slice(0, 10).map((p) => ({
-    '@type': 'BlogPosting',
+    '@type': 'url' in p ? 'Article' : 'BlogPosting',
     headline: p.title,
-    url: `https://cposeyrealestate.com/blog/${p.slug}/`,
+    url: new URL(blogCardUrl(p), seo.site.url).toString(),
     datePublished: p.dateRaw,
     ...(p.dateModified && { dateModified: p.dateModified }),
     image: new URL(p.featuredImage || seo.site.defaultOgImage, seo.site.url).toString(),
@@ -65,13 +65,13 @@ const blogSchema = {
         <div class="blog-grid" data-blog-grid>
           {posts.map((post, i) => (
             <article class="blog-card" data-page={Math.floor(i / POSTS_PER_PAGE) + 1}>
-              <a href={`/blog/${post.slug}/`} class="blog-card__img-link">
+              <a href={blogCardUrl(post)} class="blog-card__img-link">
                 <img src={post.featuredImage} alt={post.title} class="blog-card__img" loading="lazy" />
               </a>
               <div class="blog-card__body">
                 <span class="blog-card__cat">{post.category}</span>
                 <h3 class="blog-card__title">
-                  <a href={`/blog/${post.slug}/`}>{post.title}</a>
+                  <a href={blogCardUrl(post)}>{post.title}</a>
                 </h3>
                 <p class="blog-card__excerpt">{post.excerpt.slice(0, 150)}...</p>
                 <p class="blog-card__meta">Cody Posey &nbsp;|&nbsp; {blogCardDate(post)}</p>
