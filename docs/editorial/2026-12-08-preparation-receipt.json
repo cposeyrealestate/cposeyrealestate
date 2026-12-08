@@ -25,5 +25,6 @@
     "dateModified17:00CST is preparation placeholder; publisher must use honest actual time and revalidate"
   ],
   "nextDate": "2026-12-09",
-  "nextPreparedPR": null
+  "nextPreparedPR": null,
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/59"
 }
