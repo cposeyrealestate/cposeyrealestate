@@ -1,3 +1,4 @@
+import editorialGuides from '../data/editorial-guides.json';
 type ListingPost = { dateRaw?: string; dateModified?: string; date: string };
 
 // Use calendar dates consistently, including legacy imported dates with no offset.
@@ -32,4 +33,12 @@ export function blogCardDate(post: ListingPost): string {
     })}`;
   }
   return `Published ${post.date}`;
+}
+
+export function postsAndGuides<T extends ListingPost>(posts: readonly T[]) {
+  return recentPosts([...posts, ...editorialGuides]);
+}
+
+export function blogCardUrl(post: { slug: string; url?: string }): string {
+  return post.url || `/blog/${post.slug}/`;
 }
