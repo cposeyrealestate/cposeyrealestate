@@ -1,0 +1,39 @@
+{
+  "assignedDate": "2026-12-05",
+  "status": "published-and-verified",
+  "url": "https://cposeyrealestate.com/blog/selling-bulverde-home-backup-offer/",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/54",
+  "merge": "fc6c6d16d8b0c0173009ca92a2f75c01e96c2ccf",
+  "build": "5bf6db42-2af9-4ba2-94e8-e0c3c539b8a7",
+  "actualReleaseTime": "2026-12-05T14:46:58.366Z",
+  "actualReleaseLocal": "2026-12-05T08:46:58.366-06:00",
+  "buildOutcome": "success",
+  "finalHead": "e316cb8e7fc5be0e774f20e88d376d18444e58e9",
+  "verifiedAt": "2026-12-06T01:05:22.507Z",
+  "dateRaw": "2026-12-05T14:09:09.783Z",
+  "displayDate": "December 5, 2026",
+  "plannedTimestampNotActualRelease": true,
+  "dateModified": null,
+  "article": true,
+  "metadataCanonicalAuthor": true,
+  "image": true,
+  "sitemap": true,
+  "robots": true,
+  "faqCount": 4,
+  "faqSchemaMatches": true,
+  "listings": [
+    {
+      "url": "https://cposeyrealestate.com/",
+      "position": 1,
+      "label": "Published December 5, 2026"
+    },
+    {
+      "url": "https://cposeyrealestate.com/blog/",
+      "position": 1,
+      "label": "Published December 5, 2026"
+    }
+  ],
+  "releaseWasLate": true,
+  "searchDemand": "Exact-topic demand unverified; CSV has no matching rows and calendar windows are unknown. No market-volume claim.",
+  "overlap": "Selected Bulverde backup activation decision; no dedicated recent backup-contract article found."
+}
