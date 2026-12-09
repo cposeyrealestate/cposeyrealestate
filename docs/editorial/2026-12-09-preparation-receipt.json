@@ -1,0 +1,44 @@
+{
+  "assignedDate": "2026-12-09",
+  "status": "master-integrated-local-checks-pass-final-github-checks-pending",
+  "url": "https://cposeyrealestate.com/blog/new-braunfels-home-irrigation-buyer-checklist/",
+  "published": false,
+  "basePR": 59,
+  "baseBranch": "master",
+  "baseHead": "8de235b6a711befa663838f691f8f8d5998eead0",
+  "checks": [
+    "build",
+    "54 tests",
+    "SEO267HTML263sitemap",
+    "173total172preserved",
+    "oneH1/table",
+    "4 matching FAQs",
+    "first PublishedDecember9 BOTH built listings",
+    "desktop1440/mobile390 reviewed",
+    "5 official factual source URLs HTTP200"
+  ],
+  "limitations": [
+    "exact-topic quantitative demand unverified",
+    "NBU stage is December8 snapshot; recheck release"
+  ],
+  "earliestMerge": "2026-12-09T06:00:00-06:00",
+  "dateRaw": "2026-12-09T06:00:00-06:00",
+  "dateRawIsPlanned": true,
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/60",
+  "integratedMaster": "e9f565c5e1710d9ec96f881e8fab10f4b64de3e2",
+  "basePR59Published": true,
+  "validationAfterIntegration": [
+    "build",
+    "54tests",
+    "SEO267HTML263sitemap",
+    "4matchingFAQschema",
+    "firstPublishedDecember9BOTHbuiltcards",
+    "secondUpdatedDecember8BOTHbuiltcards",
+    "all172priorrecordsunchanged"
+  ],
+  "carriedReleaseReceipts": [
+    "2026-12-05",
+    "2026-12-07",
+    "2026-12-08"
+  ]
+}

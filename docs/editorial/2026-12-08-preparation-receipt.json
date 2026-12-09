@@ -2,7 +2,7 @@
   "assignedDate": "2026-12-08",
   "automationTrigger": "2026-12-08T23:00:07.290Z",
   "localTrigger": "2026-12-08T17:00:07.290-06:00",
-  "status": "publisher-revalidating-honest-update-time",
+  "status": "published-and-verified",
   "published": false,
   "url": "https://cposeyrealestate.com/military-relocation/lackland-afb/",
   "treatment": "same-URL refresh, no duplicate blog URL",
@@ -29,5 +29,6 @@
   "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/59",
   "publisherTrigger": "2026-12-08T23:20:37.642Z",
   "dateModified": "2026-12-08T17:21:08-06:00",
-  "dateModifiedIsActualDeployment": false
+  "dateModifiedIsActualDeployment": false,
+  "publicationReceipt": "2026-12-08-release-receipt.json"
 }
