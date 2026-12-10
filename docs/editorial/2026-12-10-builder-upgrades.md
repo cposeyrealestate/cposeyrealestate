@@ -14,3 +14,5 @@ Primary sources December10:
 One H1, answer-first, real four-row decision table, hypothetical350000+10000+15000+8000=383000 clearly not local quote; written scope/change process;4specificfaqItems; warranty/furniture links; contactCodyPoseyREALTOR/PopbyRealty8303605569. Existing owned room/patio asset viewed December10, generic accurate alt, caption blank, no named actual property claim. Body roughly1300words; no padding.
 
 Preparation trigger2026-12-10T15:38:33.407Z=09:38:33CST, late. dateRaw is honest preparation time, NOT actual deployment. Publisher must use honest final release preparation timestamp and revalidate if changed; verify exact production commit/build/time, public content/meta/canonical/byline/image/sitemap/robots/fourFAQschema and newest Published cards on BOTH listings. Preparation NEVER merges.
+
+Direct link check: TREC/CFPB and all article internal links HTTP200. FannieMae direct request returned403, while the full primary page was read successfully through web research December10; no false claim of directHTTP verification. Factual appraisal statements remain verified via that primary page.
