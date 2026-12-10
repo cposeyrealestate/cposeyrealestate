@@ -1,0 +1,26 @@
+{
+  "assignedDate": "2026-12-11",
+  "status": "advance-local-checks-pass-final-github-checks-pending",
+  "url": "https://cposeyrealestate.com/blog/jbsa-pets-rental-lease-checklist/",
+  "published": false,
+  "basePR": 61,
+  "baseBranch": "codex/cibolo-schertz-builder-upgrades-2026-12-10",
+  "baseHead": "83a7d697a851f6150cbdd17efe0b01a162e76a62",
+  "checks": [
+    "build",
+    "54tests",
+    "SEO269HTML265sitemap",
+    "175total174preserved",
+    "oneH1/table",
+    "4exactvisible-schemaFAQs",
+    "bothfirstPublishedDecember11builtcards",
+    "desktop1440mobile390reviewed"
+  ],
+  "limits": [
+    "exact-topic quantitative demand unverified",
+    "directHUDaccessfailed;no unverifiedESAfees/eligibility claims",
+    "stackedon61;retargetmasterafter61publication,integrate/revalidate"
+  ],
+  "earliestMerge": "2026-12-11T06:00:00-06:00",
+  "dateRawIsPlannedNotActualDeployment": true
+}
