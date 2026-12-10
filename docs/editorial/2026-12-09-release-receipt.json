@@ -1,0 +1,40 @@
+{
+  "assignedDate": "2026-12-09",
+  "status": "published-and-verified",
+  "url": "https://cposeyrealestate.com/blog/new-braunfels-home-irrigation-buyer-checklist/",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/60",
+  "mergeCommit": "7d52a0711cff91cb819adcaad1d8f20ca3c56658",
+  "finalHead": "4f0722c45013a852c5dcfc9ff16f324b48a57a05",
+  "productionBuild": "3be14f23-d024-4446-a5b5-f259e7d6bba1",
+  "productionSucceededAt": "2026-12-09T15:25:46Z",
+  "productionSucceededCentral": "2026-12-09T09:25:46-06:00",
+  "deploymentEvidence": "MergedPR60 publication receipt; no precision beyond reported seconds claimed",
+  "reconciliationOnly": true,
+  "verifiedAt": "2026-12-10T15:46:59.600Z",
+  "dateRaw": "2026-12-09",
+  "displayDate": "December 9, 2026",
+  "plannedTimestampNotActualRelease": true,
+  "dateModified": null,
+  "article": true,
+  "metadataCanonicalAuthor": true,
+  "image": true,
+  "sitemap": true,
+  "robots": true,
+  "faqCount": 4,
+  "faqSchemaMatches": true,
+  "listings": [
+    {
+      "url": "https://cposeyrealestate.com/",
+      "position": 1,
+      "label": "Published December 9, 2026"
+    },
+    {
+      "url": "https://cposeyrealestate.com/blog/",
+      "position": 1,
+      "label": "Published December 9, 2026"
+    }
+  ],
+  "releaseWasLate": true,
+  "searchDemand": "Exact-topic demand unverified; CSV has no matching rows and calendar windows are unknown. No market-volume claim.",
+  "overlap": "Approved address-specific NewBraunfels irrigation decision;173total records at release."
+}

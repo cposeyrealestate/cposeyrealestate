@@ -1,0 +1,29 @@
+{
+  "assignedDate": "2026-12-10",
+  "status": "publisher-revalidating-honest-timestamp",
+  "automationTrigger": "2026-12-10T15:38:33.407Z",
+  "localTrigger": "2026-12-10T09:38:33.407-06:00",
+  "url": "https://cposeyrealestate.com/blog/builder-upgrades-cibolo-schertz-buyers/",
+  "published": false,
+  "base": "7d52a0711cff91cb819adcaad1d8f20ca3c56658",
+  "checks": [
+    "build",
+    "54tests",
+    "SEO268HTML264sitemap",
+    "174total173preserved",
+    "oneH1/table",
+    "4matchingvisible-schemaFAQs",
+    "firstPublishedDecember10BOTHbuiltcards",
+    "desktop1440/mobile390reviewed"
+  ],
+  "limits": [
+    "exact-topic quantitative demand unverified",
+    "dateRaw is preparation time,not actualdeployment;publisher updatehonestly/revalidate ifneeded"
+  ],
+  "nextApprovedDate": "2026-12-11",
+  "nextPreparedPR": null,
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/61",
+  "publisherTrigger": "2026-12-10T16:01:03.527Z",
+  "dateRaw": "2026-12-10T10:02:09-06:00",
+  "dateRawIsActualDeployment": false
+}
