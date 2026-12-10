@@ -22,5 +22,6 @@
     "stackedon61;retargetmasterafter61publication,integrate/revalidate"
   ],
   "earliestMerge": "2026-12-11T06:00:00-06:00",
-  "dateRawIsPlannedNotActualDeployment": true
+  "dateRawIsPlannedNotActualDeployment": true,
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/62"
 }

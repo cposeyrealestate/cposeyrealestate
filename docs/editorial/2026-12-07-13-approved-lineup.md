@@ -30,3 +30,5 @@ December9 PR60 COMPLETE: merge7d52a0711cff91cb819adcaad1d8f20ca3c56658, producti
 December10 builder-upgrade article prepared at /blog/builder-upgrades-cibolo-schertz-buyers/. Trigger09:38:33CST late. Build54tests/SEO268HTML264sitemap/content/meta/table/fourFAQ/bothcards/desktopmobile passed. All173previousrecords unchanged,total174. Related incentives/warranty/furniture topics disclosed; selected option-timing/budget decision distinct. No productionmergeinpreparation. December11 JBSApetlease remains next; December12Bulverdepropane and13SanAntoniobudget follow. SchedulesACTIVE4AM/6AMAmericaChicago indefinitely.
 
 December10 prepared PR61 https://github.com/cposeyrealestate/cposeyrealestate/pull/61 . No production merge in preparation; both final-head checks required.
+
+December11 advance PR62 https://github.com/cposeyrealestate/cposeyrealestate/pull/62 is STACKED on61. After61verifiedpublication, retarget62tomaster, integrate/revalidate. Do not merge62into61branch orbeforeDecember11 06:00CST. Local175records/174preserved/build54tests/SEO269HTML265sitemap/content/4FAQs/table/bothcards/desktopmobile passed; currentheadchecks required.
