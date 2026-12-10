@@ -15,4 +15,4 @@ One H1, answer-first, real four-row decision table, hypothetical350000+10000+150
 
 Preparation trigger2026-12-10T15:38:33.407Z=09:38:33CST, late. dateRaw is honest preparation time, NOT actual deployment. Publisher must use honest final release preparation timestamp and revalidate if changed; verify exact production commit/build/time, public content/meta/canonical/byline/image/sitemap/robots/fourFAQschema and newest Published cards on BOTH listings. Preparation NEVER merges.
 
-Direct link check: TREC/CFPB and all article internal links HTTP200. FannieMae direct request returned403, while the full primary page was read successfully through web research December10; no false claim of directHTTP verification. Factual appraisal statements remain verified via that primary page.
+Publication complete: PR61 merge8d5c40cefe80718e2680494e5eb2fc8f753ad3b4, exactproduction3c130560-9438-450d-aca7-0ac44c9387a8 succeededDecember10 10:08:32.610CST (late), public verified10:09:41CST. Final-head00c50f7 both checks passed. Full release receipt included. FannieMae directHTTP403, full primary page read via web; no false direct-verification claim.

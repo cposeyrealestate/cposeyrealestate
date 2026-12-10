@@ -18,3 +18,5 @@ Answer-first, one real five-check table, hypothetical300deposit+200fee+25x12=800
 Advance preparation STACKED on December10PR61. Do not merge into61branch. After61verifiedpublication, retarget to master, integrate/revalidate BOTH current-head checks and preserve unrelatedobjects. NEVERmergebeforeDecember11 06:00AmericaChicago. PlanneddateRaw06:00notactualdeployment; updatehonestlyiflate. Verifyexactproductioncommit/build/time/publiccontent/meta/image/sitemap/robots/fourFAQs andBOTHnewestPublishedcards. Preparation doesnotpublish.
 
 Direct link check: TexasCode/TDI/MilitaryINSTALLATIONS/DOJ and all article internal links HTTP200. LacklandFamilyHomes direct request403; full operator page read successfully via web December10. DirectHUDpages unavailable and not used to assert currentESAeligibility or fees.
+
+December10 publisher integration: PR61 verified live and PR62 retargeted to master/integrated8d5c40c. Earlier stacked instructions resolved. Both current-head checks must pass again beforeDecember11release.
