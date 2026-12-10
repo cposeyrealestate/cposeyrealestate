@@ -21,5 +21,6 @@
     "dateRaw is preparation time,not actualdeployment;publisher updatehonestly/revalidate ifneeded"
   ],
   "nextApprovedDate": "2026-12-11",
-  "nextPreparedPR": null
+  "nextPreparedPR": null,
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/61"
 }
