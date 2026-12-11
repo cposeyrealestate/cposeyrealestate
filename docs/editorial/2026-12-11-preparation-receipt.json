@@ -1,0 +1,28 @@
+{
+  "assignedDate": "2026-12-11",
+  "status": "master-integrated-revalidating",
+  "url": "https://cposeyrealestate.com/blog/jbsa-pets-rental-lease-checklist/",
+  "published": false,
+  "basePR": 61,
+  "baseBranch": "master",
+  "baseHead": "8d5c40cefe80718e2680494e5eb2fc8f753ad3b4",
+  "checks": [
+    "build",
+    "54tests",
+    "SEO269HTML265sitemap",
+    "175total174preserved",
+    "oneH1/table",
+    "4exactvisible-schemaFAQs",
+    "bothfirstPublishedDecember11builtcards",
+    "desktop1440mobile390reviewed"
+  ],
+  "limits": [
+    "exact-topic quantitative demand unverified",
+    "directHUDaccessfailed;no unverifiedESAfees/eligibility claims"
+  ],
+  "earliestMerge": "2026-12-11T06:00:00-06:00",
+  "dateRawIsPlannedNotActualDeployment": true,
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/62",
+  "integratedMaster": "8d5c40cefe80718e2680494e5eb2fc8f753ad3b4",
+  "basePR61Published": true
+}
