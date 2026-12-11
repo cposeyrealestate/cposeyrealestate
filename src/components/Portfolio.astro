@@ -113,8 +113,8 @@ function fmtSoldDate(iso: string) {
 <section class="portfolio section" id="portfolio">
   <div class="container">
     <div class="section-title">
-      <h2>Cody Posey’s Listings and <span class="accent">Recent Sales</span></h2>
-      <p>Current listings and recent sales across the Texas Hill Country</p>
+      <h2>Cody Posey’s Listings and <span class="accent">Recent Closings</span></h2>
+      <p>Current listings and recent closings across the Texas Hill Country</p>
     </div>
 
     <div class="swiper portfolio-swiper">
@@ -155,7 +155,7 @@ function fmtSoldDate(iso: string) {
                   )}
                 </div>
                 <div class="prop-card__body">
-                  <div class="prop-card__price">Price Upon Request</div>
+                  <div class="prop-card__price">{s.status.toLowerCase() === 'leased' ? 'No longer available' : 'Price Upon Request'}</div>
                   <div class="prop-card__address">{s.address}</div>
                   <div class="prop-card__city">{s.city}</div>
                   <div class="prop-card__details">
