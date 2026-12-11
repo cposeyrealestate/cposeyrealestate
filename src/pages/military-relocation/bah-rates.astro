@@ -4,12 +4,20 @@ import Navbar from '../../components/Navbar.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import Footer from '../../components/Footer.astro';
 import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
-import { bahGroups, formatUsd, BAH_YEAR, BAH_MHA, BAH_MHA_NAME, BAH_EFFECTIVE } from '../../data/bah-2026';
+import { bahGroups, formatUsd, BAH_MHA, BAH_MHA_NAME } from '../../data/bah-2026';
+import { bahGroups2027, BAH_2027_EFFECTIVE } from '../../data/bah-2027';
 
-const pageTitle = `${BAH_YEAR} BAH Rates for JBSA | Randolph, Fort Sam Houston & Lackland | Cody Posey`;
-const pageDescription = `${BAH_YEAR} JBSA BAH rates by pay grade and dependent status. Look up San Antonio MHA ${BAH_MHA} rates and compare housing costs near Randolph, Lackland and Fort Sam.`;
+const pageTitle = `2026 vs. 2027 JBSA BAH Rates & Calculator | Cody Posey`;
+const pageDescription = `Compare 2026 and 2027 JBSA BAH rates by pay grade and dependency status. See the monthly dollar change for the San Antonio housing area (${BAH_MHA}).`;
 
-const allRows = bahGroups.flatMap((g) => g.rows);
+const allRows = bahGroups2027.flatMap((g) => g.rows);
+const priorByGrade = Object.fromEntries(bahGroups.flatMap((g) => g.rows).map((r) => [r.grade, r]));
+const priorE5 = priorByGrade['E-5'];
+const formatChange = (n: number) => n === 0 ? '$0' : `${n < 0 ? '−' : '+'}${formatUsd(Math.abs(n))}`;
+const comparisonTypes = [
+  { key: 'withDeps' as const, label: 'With dependents' },
+  { key: 'withoutDeps' as const, label: 'Without dependents' },
+];
 const e5 = allRows.find((r) => r.grade === 'E-5')!;
 const o3 = allRows.find((r) => r.grade === 'O-3')!;
 const minRate = Math.min(...allRows.map((r) => r.withoutDeps));
@@ -17,8 +25,8 @@ const maxRate = Math.max(...allRows.map((r) => r.withDeps));
 
 const faqs = [
   {
-    q: `What is the ${BAH_YEAR} BAH rate for JBSA?`,
-    a: `JBSA falls in the ${BAH_MHA_NAME} Military Housing Area (${BAH_MHA}). ${BAH_YEAR} rates range from ${formatUsd(minRate)}/month (E-1 to E-4 without dependents) to ${formatUsd(maxRate)}/month (O-7 and above with dependents). An E-5 with dependents receives ${formatUsd(e5.withDeps)}/month and an O-3 with dependents receives ${formatUsd(o3.withDeps)}/month.`,
+    q: `What is the 2027 BAH rate for JBSA?`,
+    a: `JBSA falls in the ${BAH_MHA_NAME} Military Housing Area (${BAH_MHA}). 2027 rates range from ${formatUsd(minRate)}/month (E-1 to E-4 without dependents) to ${formatUsd(maxRate)}/month (O-7 and above with dependents). The published rate for an E-5 with dependents is ${formatUsd(e5.withDeps)}/month and for an O-3 with dependents it is ${formatUsd(o3.withDeps)}/month.`,
   },
   {
     q: 'Is BAH the same at Randolph, Fort Sam Houston, Lackland, and Camp Bullis?',
@@ -30,7 +38,7 @@ const faqs = [
   },
   {
     q: 'What if BAH goes down after I arrive?',
-    a: 'Individual rate protection keeps you at the higher rate as long as you remain at the same duty station with the same dependency status and do not drop in grade. If rates rise, you get the increase. Your rate resets to the current table only when you PCS, lose rank, or change dependency status.',
+    a: 'Individual rate protection keeps you at the higher rate as long as you remain at the same duty station with the same dependency status and do not drop in grade. If rates rise, you get the increase. A permanent change of station, reduction in grade, or dependency-status change can affect protection. Confirm your actual entitlement with finance.',
   },
   {
     q: 'Can I use BAH to qualify for a VA loan?',
@@ -38,24 +46,24 @@ const faqs = [
   },
   {
     q: 'When do new BAH rates come out?',
-    a: `DoD typically announces new BAH rates in mid-December, and they take effect January 1. The rates on this page are effective ${BAH_EFFECTIVE}, and I update the table every January.`,
+    a: `DoD typically announces new BAH rates in mid-December, and they take effect January 1. Use the 2026 table through December 31, 2026. The 2027 table takes effect ${BAH_2027_EFFECTIVE}.`,
   },
 ];
 
 const pageSchema = [
-  articleSchema({ title: pageTitle, description: pageDescription, url: '/military-relocation/bah-rates/', dateModified: '2026-11-30' }),
+  articleSchema({ title: pageTitle, description: pageDescription, url: '/military-relocation/bah-rates/', dateModified: '2026-12-10' }),
   breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Military Relocation / PCS to JBSA', url: '/military-relocation/' },
-    { name: `${BAH_YEAR} JBSA BAH Rates`, url: '/military-relocation/bah-rates/' },
+    { name: `2027 JBSA BAH Rates`, url: '/military-relocation/bah-rates/' },
   ]),
   faqSchema(faqs),
 ];
 
 const facts = [
   { num: BAH_MHA, label: 'Military Housing Area', desc: `${BAH_MHA_NAME} — covers every JBSA installation` },
-  { num: formatUsd(minRate), label: 'Lowest Monthly Rate', desc: 'E-1 to E-4, without dependents' },
-  { num: formatUsd(maxRate), label: 'Highest Monthly Rate', desc: 'O-7 and above, with dependents' },
+  { num: formatUsd(minRate), label: '2027 Lowest Monthly Rate', desc: 'E-1 to E-4, without dependents' },
+  { num: formatUsd(maxRate), label: '2027 Highest Monthly Rate', desc: 'O-7 and above, with dependents' },
   { num: '$0', label: 'Federal Income Tax', desc: 'BAH is a non-taxable allowance' },
 ];
 
@@ -66,14 +74,17 @@ const installations = [
   { name: 'JBSA-Camp Bullis', note: 'Northwest San Antonio — field training area' },
 ];
 
-const lookupData = Object.fromEntries(allRows.map((r) => [r.grade, [r.withDeps, r.withoutDeps]]));
+const lookupData = Object.fromEntries(allRows.map((r) => {
+  const prior = priorByGrade[r.grade];
+  return [r.grade, { withDeps: [prior.withDeps, r.withDeps], withoutDeps: [prior.withoutDeps, r.withoutDeps] }];
+}));
 ---
 
 <Layout
   title={pageTitle}
   description={pageDescription}
   schema={pageSchema}
-  modifiedTime="2026-11-30"
+  modifiedTime="2026-12-10"
 >
   <Navbar />
   <main style="padding-top: 80px;">
@@ -85,8 +96,8 @@ const lookupData = Object.fromEntries(allRows.map((r) => [r.grade, [r.withDeps, 
         <nav class="bah-crumbs" aria-label="Breadcrumb">
           <a href="/">Home</a> <span>/</span> <a href="/military-relocation/">PCS to JBSA</a> <span>/</span> BAH Rates
         </nav>
-        <h1>{BAH_YEAR} BAH Rates for <span style="color:#FF1616;">JBSA</span></h1>
-        <p>Official Basic Allowance for Housing for Joint Base San Antonio — Randolph, Fort Sam Houston, Lackland &amp; Camp Bullis. Effective {BAH_EFFECTIVE}.</p>
+        <h1>2026 vs. 2027 BAH Rates for <span style="color:#FF1616;">JBSA</span></h1>
+        <p>Compare published Basic Allowance for Housing rates for Randolph, Fort Sam Houston, Lackland &amp; Camp Bullis. 2026 rates apply through December 31, 2026. The 2027 rates take effect {BAH_2027_EFFECTIVE}.</p>
       </div>
     </div>
 
@@ -126,24 +137,27 @@ const lookupData = Object.fromEntries(allRows.map((r) => [r.grade, [r.withDeps, 
                 ))}
               </select>
             </label>
-            <div class="bah-lookup__field">
-              <span>Dependents</span>
-              <div class="bah-toggle" role="radiogroup" aria-label="Dependency status">
-                <button type="button" role="radio" aria-checked="true" data-deps="0" class="is-active">With</button>
-                <button type="button" role="radio" aria-checked="false" data-deps="1">Without</button>
-              </div>
-            </div>
+            <label class="bah-lookup__field">
+              <span>Dependency status</span>
+              <select id="bahDeps">
+                {comparisonTypes.map(({ key, label }) => <option value={key}>{label}</option>)}
+              </select>
+            </label>
           </div>
-          <div class="bah-lookup__result" aria-live="polite">
+          <div class="bah-lookup__result" aria-live="polite" aria-atomic="true">
             <div>
-              <div class="bah-lookup__amount" id="bahMonthly">{formatUsd(e5.withDeps)}</div>
-              <div class="bah-lookup__unit">per month</div>
+              <div class="bah-lookup__year">2026</div>
+              <div class="bah-lookup__amount" id="bahMonthly2026">{formatUsd(priorE5.withDeps)}</div>
+              <div class="bah-lookup__unit">per month · <span id="bahAnnual2026">{formatUsd(priorE5.withDeps * 12)}</span>/yr</div>
             </div>
             <div>
-              <div class="bah-lookup__amount bah-lookup__amount--sm" id="bahAnnual">{formatUsd(e5.withDeps * 12)}</div>
-              <div class="bah-lookup__unit">per year, tax-free</div>
+              <div class="bah-lookup__year">2027</div>
+              <div class="bah-lookup__amount" id="bahMonthly2027">{formatUsd(e5.withDeps)}</div>
+              <div class="bah-lookup__unit">per month · <span id="bahAnnual2027">{formatUsd(e5.withDeps * 12)}</span>/yr</div>
             </div>
+            <p class="bah-lookup__change">Monthly change: <strong id="bahChange">{formatChange(e5.withDeps - priorE5.withDeps)}</strong></p>
           </div>
+          <p class="bah-note">These are published rates, not a forecast of your pay. Individual rate protection may keep your allowance from dropping. Confirm your entitlement with your finance office.</p>
           <p class="bah-lookup__cta">Want to see which homes near your gate fit that number? <a href="/mortgage-calculator/">Run it in the mortgage calculator</a> or <a href="#contact">ask me directly</a>.</p>
         </div>
       </div>
@@ -153,40 +167,43 @@ const lookupData = Object.fromEntries(allRows.map((r) => [r.grade, [r.withDeps, 
     <section class="section bah-section--alt" id="rates">
       <div class="container">
         <div class="section-title" style="margin-bottom:2rem;">
-          <h2>{BAH_YEAR} JBSA BAH Rate <span class="accent">Table</span></h2>
-          <p style="color:#555;">Monthly rates for the {BAH_MHA_NAME} Military Housing Area ({BAH_MHA}), all pay grades.</p>
+          <h2>2026 vs. 2027 JBSA BAH <span class="accent">Rate Tables</span></h2>
+          <p style="color:#555;">Published monthly rates for San Antonio ({BAH_MHA}). Change is the 2027 rate minus the 2026 rate.</p>
         </div>
-        <div class="bah-table-wrap">
-          <table class="bah-table">
-            <thead>
-              <tr>
-                <th>Pay Grade</th>
-                <th>With Dependents</th>
-                <th>Without Dependents</th>
-              </tr>
-            </thead>
-            <tbody>
-              {bahGroups.map((group) => (
-                <>
-                  <tr class="bah-table__group">
-                    <td colspan="3">{group.label}</td>
-                  </tr>
+        {comparisonTypes.map(({ key, label }) => (
+          <div class="bah-table-wrap">
+            <table class="bah-table">
+              <caption>{label}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Pay grade</th>
+                  <th scope="col">2026</th>
+                  <th scope="col">2027</th>
+                  <th scope="col">Change</th>
+                </tr>
+              </thead>
+              {bahGroups2027.map((group) => (
+                <tbody>
+                  <tr class="bah-table__group"><th scope="rowgroup" colspan="4">{group.label}</th></tr>
                   {group.rows.map((row) => (
                     <tr>
-                      <td class="bah-table__grade">{row.grade}</td>
-                      <td>{formatUsd(row.withDeps)}<span class="bah-table__mo">/mo</span></td>
-                      <td>{formatUsd(row.withoutDeps)}<span class="bah-table__mo">/mo</span></td>
+                      <th scope="row" class="bah-table__grade">{row.grade}</th>
+                      <td>{formatUsd(priorByGrade[row.grade][key])}</td>
+                      <td>{formatUsd(row[key])}</td>
+                      <td class="bah-table__change">{formatChange(row[key] - priorByGrade[row.grade][key])}</td>
                     </tr>
                   ))}
-                </>
+                </tbody>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </table>
+          </div>
+        ))}
         <p class="bah-note">
-          Source: Defense Travel Management Office (DTMO), {BAH_YEAR} BAH rates for MHA {BAH_MHA}, effective {BAH_EFFECTIVE}, verified against the official
-          <a href="https://www.travel.dod.mil/Allowances/Basic-Allowance-for-Housing/BAH-Rate-Lookup/" target="_blank" rel="noopener">DTMO BAH Rate Lookup</a>.
-          DoD publishes one rate for O-7 and above — O-8, O-9, and O-10 receive the O-7+ rate. Always confirm your individual entitlement with your finance office.
+          Compare published rates in the official <a href="https://www.travel.dod.mil/Allowances/Basic-Allowance-for-Housing/BAH-Rate-Lookup/">DTMO BAH Rate Lookup</a> using your duty ZIP.
+          The 2027 figures above were cross-checked against the tables published by
+          <a href="https://veteran.com/2027-basic-allowance-for-housing-bah-rates/">Veteran.com</a> and
+          <a href="https://www.pcscalculator.net/bases/joint-base-san-antonio">PCS Calculator</a>.
+          DoD publishes one rate for O-7 and above. Always confirm your individual entitlement with your finance office.
         </p>
       </div>
     </section>
@@ -259,31 +276,28 @@ const lookupData = Object.fromEntries(allRows.map((r) => [r.grade, [r.withDeps, 
 <script>
   const root = document.getElementById('bahLookup');
   if (root) {
-    const rates: Record<string, [number, number]> = JSON.parse(root.dataset.rates || '{}');
-    const grade = document.getElementById('bahGrade') as HTMLSelectElement;
-    const monthly = document.getElementById('bahMonthly')!;
-    const annual = document.getElementById('bahAnnual')!;
-    const buttons = root.querySelectorAll<HTMLButtonElement>('.bah-toggle button');
-    let deps = 0;
+    type Dependency = 'withDeps' | 'withoutDeps';
+    const rates: Record<string, Record<Dependency, [number, number]>> = JSON.parse(root.dataset.rates || '{}');
+    const grade = root.querySelector<HTMLSelectElement>('#bahGrade')!;
+    const deps = root.querySelector<HTMLSelectElement>('#bahDeps')!;
     const fmt = (n: number) => '$' + n.toLocaleString('en-US');
+    const set = (id: string, value: string) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
     const render = () => {
-      const r = rates[grade.value];
-      if (!r) return;
-      monthly.textContent = fmt(r[deps]);
-      annual.textContent = fmt(r[deps] * 12);
+      const selected = rates[grade.value]?.[deps.value as Dependency];
+      if (!selected) return;
+      const [previous, current] = selected;
+      const change = current - previous;
+      set('bahMonthly2026', fmt(previous));
+      set('bahMonthly2027', fmt(current));
+      set('bahAnnual2026', fmt(previous * 12));
+      set('bahAnnual2027', fmt(current * 12));
+      set('bahChange', change === 0 ? '$0' : (change < 0 ? '−' : '+') + fmt(Math.abs(change)));
     };
     grade.addEventListener('change', render);
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        deps = Number(btn.dataset.deps);
-        buttons.forEach((b) => {
-          const on = b === btn;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-checked', String(on));
-        });
-        render();
-      });
-    });
+    deps.addEventListener('change', render);
     render();
   }
 </script>
@@ -373,18 +387,7 @@ const lookupData = Object.fromEntries(allRows.map((r) => [r.grade, [r.withDeps, 
     color: #111;
     height: 46px;
   }
-  .bah-toggle { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #ccc; height: 46px; }
-  .bah-toggle button {
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    border: none;
-    background: #fff;
-    color: #555;
-    cursor: pointer;
-  }
-  .bah-toggle button.is-active { background: #000; color: #fff; }
-  .bah-toggle button:focus-visible, .bah-lookup select:focus-visible { outline: 2px solid #FF1616; outline-offset: 2px; }
+  .bah-lookup select:focus-visible { outline: 2px solid #FF1616; outline-offset: 2px; }
   .bah-lookup__result {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -402,16 +405,18 @@ const lookupData = Object.fromEntries(allRows.map((r) => [r.grade, [r.withDeps, 
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
   }
-  .bah-lookup__amount--sm { font-size: 1.9rem; color: #111; padding-top: 0.35rem; }
-  .bah-lookup__unit { font-size: 0.8rem; color: #888; margin-top: 0.2rem; }
+  .bah-lookup__year { font-size: 0.95rem; font-weight: 700; color: #333; margin-bottom: 0.3rem; }
+  .bah-lookup__change { grid-column: 1 / -1; margin: 0; padding: 0.7rem; background: #f3f3f3; color: #222; }
+  .bah-lookup__unit { font-size: 0.8rem; color: #555; margin-top: 0.2rem; }
   .bah-lookup__cta { text-align: center; font-size: 0.85rem; color: #555; margin: 1.5rem 0 0; }
   .bah-lookup__cta a, .bah-note a { color: #FF1616; font-weight: 600; }
 
   .bah-section--alt { background: var(--light-gray); }
 
   /* Table */
-  .bah-table-wrap { overflow-x: auto; max-width: 640px; margin: 0 auto; }
+  .bah-table-wrap { overflow-x: auto; max-width: 640px; margin: 0 auto 1.5rem; }
   .bah-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .bah-table caption { padding: 0.65rem 0.8rem; text-align: left; color: #111; font-weight: 700; }
   .bah-table th {
     font-family: 'Poppins', sans-serif;
     font-size: 0.72rem;
@@ -427,7 +432,7 @@ const lookupData = Object.fromEntries(allRows.map((r) => [r.grade, [r.withDeps, 
   .bah-table th:not(:first-child), .bah-table td:not(:first-child) { text-align: right; }
   .bah-table td { padding: 0.75rem 1rem; color: #333; border-bottom: 1px solid #eee; }
   .bah-table tbody tr:nth-child(even) { background: #fafafa; }
-  .bah-table__group td {
+  .bah-table .bah-table__group th {
     font-family: 'Poppins', sans-serif;
     font-size: 0.7rem;
     font-weight: 700;
@@ -438,8 +443,8 @@ const lookupData = Object.fromEntries(allRows.map((r) => [r.grade, [r.withDeps, 
     padding: 0.55rem 1rem;
     text-align: left !important;
   }
-  .bah-table__grade { font-weight: 700; color: #111 !important; white-space: nowrap; }
-  .bah-table__mo { color: #999; font-size: 0.8em; }
+  .bah-table .bah-table__grade { background: transparent; font-family: inherit; font-size: inherit; letter-spacing: normal; text-transform: none; font-weight: 700; color: #111; white-space: nowrap; border-bottom: 1px solid #eee; }
+  .bah-table__change { font-weight: 700; white-space: nowrap; }
   .bah-note { max-width: 640px; margin: 1.25rem auto 0; text-align: center; font-size: 0.8rem; color: #888; line-height: 1.7; }
 
   /* Installations */
@@ -469,8 +474,7 @@ const lookupData = Object.fromEntries(allRows.map((r) => [r.grade, [r.withDeps, 
     .bah-lookup { padding: 1.5rem 1.25rem; }
     .bah-lookup__controls { grid-template-columns: 1fr; }
     .bah-lookup__amount { font-size: 2.1rem; }
-    .bah-lookup__amount--sm { font-size: 1.5rem; }
-    .bah-table th, .bah-table td { padding: 0.6rem 0.7rem; }
+    .bah-table th, .bah-table td { padding: 0.6rem 0.5rem; }
   }
   @media (max-width: 480px) {
     .bah-bases { grid-template-columns: 1fr; }
