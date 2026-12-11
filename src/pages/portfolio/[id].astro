@@ -383,6 +383,7 @@ const hasMap = typeof listing.lat === 'number' && typeof listing.lng === 'number
       listing={`${listing.address}, ${listing.city}`}
       mls={listing.mlsId}
       listingUrl={pageUrl}
+      consultationOnly={isClosed}
       source="Listing Detail"
     />
   </main>

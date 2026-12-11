@@ -2,6 +2,7 @@
 interface Props {
   context?: string;
   initialMessage?: string;
+  consultationOnly?: boolean;
   // Optional listing context — when provided, the banner and prefill
   // are rendered server-side and the form ships ready to submit. When
   // omitted, the script falls back to reading ?listing=&mls=&url= from
@@ -15,6 +16,7 @@ interface Props {
 const {
   context = "I'm interested in buying, selling, or relocating in San Antonio, New Braunfels, or the Hill Country...",
   initialMessage,
+  consultationOnly = false,
   listing,
   mls,
   listingUrl,
@@ -22,7 +24,9 @@ const {
 } = Astro.props;
 
 // Pre-rendered prefill if a listing was passed in
-const prefillMessage = listing
+const prefillMessage = consultationOnly
+  ? "I'd like to discuss similar homes that are currently available."
+  : listing
   ? `I'm interested in ${listing}${mls ? ` (MLS# ${mls})` : ''}. Please send me more information or help me schedule a showing.`
   : (initialMessage || '');
 ---
