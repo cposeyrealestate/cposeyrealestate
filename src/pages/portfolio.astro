@@ -62,7 +62,7 @@ function fmtSoldDate(iso: string) {
 ---
 
 <Layout
-  title="Portfolio | Current Listings & Recent Sales in New Braunfels"
+  title="Portfolio | Current Listings & Recent Closings in New Braunfels"
   description="Cody Posey's current listings and recent closings across New Braunfels, Canyon Lake, Seguin, and the Texas Hill Country."
   schema={breadcrumbSchema([
     { name: 'Home', url: '/' },
@@ -120,11 +120,11 @@ function fmtSoldDate(iso: string) {
     <section class="portfolio-page__section portfolio-page__section--dark" id="recent-sales">
       <div class="container">
         <div class="section-heading">
-          <h2>Recent Sales</h2>
+          <h2>Recent Closings</h2>
         </div>
 
         {pastSales.length === 0 ? (
-          <p class="portfolio-page__empty">Past sales will appear here.</p>
+          <p class="portfolio-page__empty">Past closings will appear here.</p>
         ) : (
           <div class="portfolio-grid" data-past-grid>
             {pastSales.map((l, i) => (
@@ -135,7 +135,7 @@ function fmtSoldDate(iso: string) {
                   {l.soldDate && <span class="p-card__sold-date">Closed {fmtSoldDate(l.soldDate)}</span>}
                 </div>
                 <div class="p-card__body">
-                  <div class="p-card__price">Price Upon Request</div>
+                  <div class="p-card__price">{l.status.toLowerCase() === 'leased' ? 'No longer available' : 'Price Upon Request'}</div>
                   <div class="p-card__address">{l.address}</div>
                   <div class="p-card__city">{l.city}</div>
                   <div class="p-card__details">
@@ -150,7 +150,7 @@ function fmtSoldDate(iso: string) {
               </div>
             ))}
           </div>
-          <nav class="portfolio-pagination" data-past-pagination aria-label="Recent sales pages"></nav>
+          <nav class="portfolio-pagination" data-past-pagination aria-label="Recent closings pages"></nav>
         )}
       </div>
     </section>

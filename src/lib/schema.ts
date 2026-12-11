@@ -544,16 +544,19 @@ export function listingSchema(listing: {
         },
       }),
     },
-    offers: {
-      '@type': 'Offer',
-      availability,
-      // Texas is a non-disclosure state — a closed listing's sale price is not
-      // public, so a sold/leased offer carries availability but no price.
-      ...(listing.price && !isClosed && {
-        price: listing.price.replace(/[^0-9]/g, ''),
-        priceCurrency: 'USD',
-      }),
-      seller: { '@id': PERSON_ID },
-    },
+    // Leased portfolio pages no longer advertise an active offer.
+    ...(status !== 'leased' && {
+      offers: {
+        '@type': 'Offer',
+        availability,
+        // Texas is a non-disclosure state — a closed listing's sale price is not
+        // public, so a sold/leased offer carries availability but no price.
+        ...(listing.price && !isClosed && {
+          price: listing.price.replace(/[^0-9]/g, ''),
+          priceCurrency: 'USD',
+        }),
+        seller: { '@id': PERSON_ID },
+      },
+    }),
   };
 }
