@@ -1,0 +1,41 @@
+{
+  "assignedDate": "2026-12-12",
+  "status": "published-and-verified",
+  "url": "https://cposeyrealestate.com/blog/bulverde-home-propane-tank-buyers/",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/67",
+  "mergeCommit": "0bb2cdd7b702bd05699be936ffb8f82eff2bbe61",
+  "productionBuild": "c3eace14-6165-4d22-8979-71cf1359132e",
+  "productionSucceededAt": "2026-12-13T21:22:17.573Z",
+  "productionSucceededLocal": "2026-12-13T15:22:17.573-06:00",
+  "productionStatus": "success",
+  "validatedHead": "caffe9bc3392189e29a223d2dda28d7c4baaac6b",
+  "bothChecks": "success",
+  "verifiedAt": "2026-12-13T21:22:46.448Z",
+  "dateRaw": "2026-12-13T15:17:14-06:00",
+  "displayDate": "December 13, 2026",
+  "plannedTimestampNotActualRelease": false,
+  "dateModified": null,
+  "article": true,
+  "metadataCanonicalAuthor": true,
+  "image": true,
+  "sitemap": true,
+  "robots": true,
+  "faqCount": 4,
+  "faqSchemaMatches": true,
+  "listings": [
+    {
+      "url": "https://cposeyrealestate.com/",
+      "position": 1,
+      "label": "Published December 13, 2026"
+    },
+    {
+      "url": "https://cposeyrealestate.com/blog/",
+      "position": 1,
+      "label": "Published December 13, 2026"
+    }
+  ],
+  "releaseWasLate": true,
+  "sourceAccessLimits": "All article source links HTTP200; primary RRC, Texas propane council and supplier pages read December13.",
+  "searchDemand": "Exact-topic quantitative demand unverified; selected article proceeds under standing authorization. No market-volume claim.",
+  "overlap": "Distinct tank ownership, supplier contract and closing handoff decision; all176 prior post objects preserved."
+}
