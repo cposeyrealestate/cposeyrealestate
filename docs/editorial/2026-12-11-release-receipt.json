@@ -1,0 +1,39 @@
+{
+  "assignedDate": "2026-12-11",
+  "status": "published-and-verified",
+  "url": "https://cposeyrealestate.com/blog/jbsa-pets-rental-lease-checklist/",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/62",
+  "mergeCommit": "62d170fd60aeb1d8673506f3d2b9083fef998ed1",
+  "productionBuild": "a59b95e7-b892-4e37-adf3-4c0f59daa9c6",
+  "productionSucceededAt": "2026-12-11T23:27:02.190Z",
+  "productionSucceededLocal": "2026-12-11T17:27:02.190-06:00",
+  "productionStatus": "success",
+  "verifiedAt": "2026-12-13T21:10:02.520Z",
+  "dateRaw": "2026-12-11T17:21:44-06:00",
+  "displayDate": "December 11, 2026",
+  "plannedTimestampNotActualRelease": false,
+  "dateModified": null,
+  "article": true,
+  "metadataCanonicalAuthor": true,
+  "image": true,
+  "sitemap": true,
+  "robots": true,
+  "faqCount": 4,
+  "faqSchemaMatches": true,
+  "listings": [
+    {
+      "url": "https://cposeyrealestate.com/",
+      "position": 1,
+      "label": "Published December 11, 2026"
+    },
+    {
+      "url": "https://cposeyrealestate.com/blog/",
+      "position": 1,
+      "label": "Published December 11, 2026"
+    }
+  ],
+  "releaseWasLate": true,
+  "sourceAccessLimits": "Operator direct403 and HUD unavailable during original research; verified sources recorded in article brief.",
+  "searchDemand": "Exact-topic quantitative demand unverified; selected article proceeds under standing authorization. No market-volume claim.",
+  "overlap": "Specific pet/unit lease decision separate from report-date housing hub. Reconciled after publication; no duplicate release."
+}
