@@ -16,5 +16,6 @@
   "faqSchemaMatches": true,
   "desktopMobileReviewed": true,
   "demand": "Exact-topic quantitative demand unverified; worksheet figures explicitly hypothetical",
-  "required": "Publish67first, retarget/integrate master, honest timestamp, revalidate both current-head checks; verify exact production and both listings."
+  "required": "Publish67first, retarget/integrate master, honest timestamp, revalidate both current-head checks; verify exact production and both listings.",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/68"
 }
