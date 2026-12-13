@@ -33,3 +33,5 @@ December10 prepared PR61 https://github.com/cposeyrealestate/cposeyrealestate/pu
 
 ## December12 late preparation
 December11 PR62 is merged; old ready/unmerged state superseded. December12 Bulverde propane prepared late December13 after15:01CST. No productionmerge. All176masterobjects preserved,total177. Exactdemandunverified. Local54tests/build/SEO/4FAQs/bothcards/desktopmobile passed. Publisher must correct planned timestamp honestly before merge and revalidate both current-head checks. December13 salary/budget worksheet next; no selection after13. Both existing4AM/6AMAmericaChicago jobs remainACTIVE indefinitely.
+
+December12 publisher catch-up December13: PR67 date/dateRaw corrected to actual December13 publication metadata15:17:14CST; assignedDecember12 retained in brief/receipt. Earlier06:00placeholder superseded. Actualdeployment still pending; never claim an on-time release.54tests/build/SEO/content/schema/bothcards revalidated.

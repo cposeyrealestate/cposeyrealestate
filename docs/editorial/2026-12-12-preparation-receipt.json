@@ -1,21 +1,10 @@
 {
   "assignedDate": "2026-12-12",
-  "status": "prepared-awaiting-remote-checks",
+  "status": "release-checks-in-progress",
+  "pr": "https://github.com/cposeyrealestate/cposeyrealestate/pull/67",
   "url": "https://cposeyrealestate.com/blog/bulverde-home-propane-tank-buyers/",
-  "branch": "codex/bulverde-propane-buyers-2026-12-12",
-  "base": "3120ce9da42ce7f8095118200694945006b1818d",
-  "preparationResumedLocal": "2026-12-13T15:01:11-06:00",
+  "premergePublicationMetadata": "2026-12-13T15:17:14-06:00",
+  "actualDeployment": null,
   "late": true,
-  "productionMerged": false,
-  "plannedDateRawNotActualPublication": true,
-  "existingObjectsPreserved": 176,
-  "totalObjects": 177,
-  "localTests": 54,
-  "build": true,
-  "seo": true,
-  "faqCount": 4,
-  "faqSchemaMatches": true,
-  "desktopMobileReviewed": true,
-  "demand": "Exact-topic quantitative demand unverified; no volume claim",
-  "publisherAction": "Replace planned timestamp with actual release metadata and revalidate; exact-head validate and Workers Builds required; verify production and both listings."
+  "publisherTrigger": "2026-12-13T21:16:13.851Z"
 }
