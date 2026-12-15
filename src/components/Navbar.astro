@@ -1,4 +1,6 @@
 ---
+import { contactLink } from '../lib/contact';
+const contactHref = contactLink(Astro.url.pathname);
 ---
 
 <header class="navbar" id="navbar">
@@ -122,8 +124,8 @@
             <li><a href="/faq/">FAQ</a></li>
           </ul>
         </li>
-        <li><a href="#contact" class="navbar__link">Let's Connect</a></li>
-        <li><a href="/contact#book" class="navbar__link navbar__book">Book a Session</a></li>
+        <li><a href={contactHref} class="navbar__link">Let's Connect</a></li>
+        <li><a href="/contact/#book" class="navbar__link navbar__book">Book a Session</a></li>
       </ul>
     </nav>
 

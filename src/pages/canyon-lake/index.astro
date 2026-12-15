@@ -1,4 +1,5 @@
 ---
+import guideDates from '../../data/guide-dates.json';
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
@@ -41,7 +42,7 @@ const pageSchema = [
     url: '/canyon-lake/',
     image: '/images/areas/canyon-lake.jpg',
     datePublished: '2026-10-01',
-    dateModified: '2026-10-01',
+    dateModified: guideDates['/canyon-lake/'],
   }),
   collectionPageSchema({
     name: 'Canyon Lake Area Guide',
@@ -277,6 +278,14 @@ const pageSchema = [
       </div>
     </section>
 
+    <section class="container" style="padding-block:2rem">
+      <h2>Local guides and property examples</h2>
+      <ul style="line-height:1.65;padding-left:1.2rem;list-style:disc">
+          <li><a href="/blog/2026-03-24-neighborhood-spotlight-canyon-lake/"><u>Canyon Lake Real Estate: Neighborhood Spotlight</u></a></li>
+          <li><a href="/blog/river-vs-lake-property-texas-hill-country-2026/"><u>River vs Lake Property in Texas Hill Country (2026)</u></a></li>
+          <li><a href="/blog/canyon-lake-short-term-rental-rules-2026/"><u>Canyon Lake Short-Term Rental Rules: 2026 Buyer Guide</u></a></li>
+      </ul>
+    </section>
   </main>
 
   <ParallaxBanner image="/images/areas/canyon-lake.jpg" alt="Canyon Lake, Texas" height="280px" />

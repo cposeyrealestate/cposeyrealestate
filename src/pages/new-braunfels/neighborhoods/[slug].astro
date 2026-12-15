@@ -1,4 +1,5 @@
 ---
+import guideDates from '../../../data/guide-dates.json';
 import Layout from '../../../layouts/Layout.astro';
 import VideoFeature from '../../../components/VideoFeature.astro';
 import Navbar from '../../../components/Navbar.astro';
@@ -11,9 +12,9 @@ import { articleSchema, breadcrumbSchema, faqSchema } from '../../../lib/schema'
 export function getStaticPaths() { return guides.map(guide => ({ params: { slug: guide.slug }, props: { guide } })); }
 const { guide } = Astro.props;
 const path = `/new-braunfels/neighborhoods/${guide.slug}/`;
-const schema = [articleSchema({ title: guide.title, description: guide.description, url: path, dateModified: '2026-11-03' }), breadcrumbSchema([{name:'Home',url:'/'},{name:'New Braunfels',url:'/new-braunfels/'},{name:'Neighborhoods',url:'/new-braunfels/neighborhoods/'},{name:guide.name,url:path}]), faqSchema(guide.faqs.map(([q,a])=>({q,a})))];
+const schema = [articleSchema({ title: guide.title, description: guide.description, url: path, dateModified: guideDates[path] || '2026-11-03' }), breadcrumbSchema([{name:'Home',url:'/'},{name:'New Braunfels',url:'/new-braunfels/'},{name:'Neighborhoods',url:'/new-braunfels/neighborhoods/'},{name:guide.name,url:path}]), faqSchema(guide.faqs.map(([q,a])=>({q,a})))];
 ---
-<Layout title={guide.title} description={guide.description} schema={schema} modifiedTime="2026-11-03">
+<Layout title={guide.title} description={guide.description} schema={schema} modifiedTime={guideDates[path] || '2026-11-03'}>
   <Navbar />
   <main class="community-guide">
     <header class="guide-hero">
@@ -45,6 +46,7 @@ const schema = [articleSchema({ title: guide.title, description: guide.descripti
     {guide.slug==='mayfair'&&<section class="section guide-shade"><div class="container guide-body"><h2>Watch Cody’s Mayfair builder walkthrough</h2><p>This is a look at a particular builder home, rather than a current inventory or incentive guarantee. Confirm today’s terms for any home you shortlist.</p><VideoEmbed videoId="qWKXsylnCi4" title="Inside Coventry Homes in Mayfair, New Braunfels" description="Cody’s walkthrough of a Coventry home in Mayfair." uploadDate="2026-04-27" /></div></section>}
     <section class="section guide-shade" id="questions"><div class="container guide-body"><h2>{guide.name} buyer questions</h2>{guide.faqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
     <section class="section" id="sources"><div class="container guide-body"><h2>Official sources and related guides</h2><p>Community facts were checked against the sources below on November 3, 2026. Future development, fees, availability, and school boundaries can change. This is Cody Posey’s independent buyer guide.</p><h3>Community and district sources</h3><ul>{guide.sources.map(([label,url])=><li><a href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a></li>)}</ul><h3>Continue your comparison</h3><ul>{guide.reading.map(([label,url])=><li><a href={url}>{label}</a></li>)}<li><a href="/new-braunfels/new-construction/">Compare new-construction purchase options</a></li><li><a href="/home-value/">Request a value analysis before selling your current home</a></li></ul><div class="guide-other">{guides.filter(g=>g.slug!==guide.slug).map(g=><a href={`/new-braunfels/neighborhoods/${g.slug}/`}>{g.name} guide →</a>)}</div></div></section>
+    {guide.slug === 'veramendi' && <p class="container" style="padding-block:2rem"><a href="/blog/veramendi-mud-taxes-2026-new-braunfels-monthly-cost/"><u>Compare monthly costs using the Veramendi tax worksheet</u></a></p>}
   </main>
   <ContactForm source={`${guide.name} Neighborhood Guide`} context={`I’m interested in ${guide.name}. My budget is __, my move date is __, and I’d like help with __.`} initialMessage={`I’m interested in ${guide.name}. Please help me compare current home options.`} />
   <Footer />

@@ -59,6 +59,7 @@ async function loadConversions(range, signal, active) {
     $('leadCount').textContent = '—'; $('leadRate').textContent = '—'; $('aiLeadCount').textContent = '—';
     $('leadStatus').textContent = 'Setup needed: add a custom event goal named Lead Submitted in Plausible. This is not a zero-lead count. Tracking was added November 3, 2026.';
     empty('leadSourcesBody', 3, 'Lead reporting needs a configured goal and recorded events.');
+    empty('aiConversionsBody', 2, 'Configure the Lead Submitted goal to measure AI referrals.');
     empty('leadPagesBody', 3, 'Lead reporting needs a configured goal and recorded events.');
     for (const [id,cols] of [['submissionPagesBody',3],['submissionFormsBody',2]]) empty(id,cols,'A configured Lead Submitted goal is required.');
     $('inquiryCount').textContent = '—';
@@ -81,6 +82,11 @@ async function loadConversions(range, signal, active) {
   if (!sources.results?.length) empty('leadSourcesBody', 3, 'No recorded lead sources in this period.');
   if (!pages.results?.length) empty('leadPagesBody', 3, 'No recorded lead landing pages in this period.');
   await Promise.allSettled([
+    request('plausible', { ...base, filters: [...filters, aiFilter()], metrics:['visitors'], dimensions:['visit:entry_page'], pagination:{limit:20} }, signal).then(data=>{
+      if (!active()) return;
+      $('aiConversionsBody').innerHTML = (data.results || []).map(row => '<tr>' + pageCell(row.dimensions[0]) + '<td class="num">' + number(row.metrics[0]) + '</td></tr>').join('');
+      if (!data.results?.length) empty('aiConversionsBody', 2, 'No conversions from identifiable AI referrals in this period.');
+    }).catch(()=>{ if(active()) empty('aiConversionsBody', 2, 'AI conversion detail unavailable.'); }),
     request('plausible', { ...base, metrics:['events','visitors'], dimensions:['event:page'], pagination:{limit:25} }, signal).then(data=>{
       if(!active())return;
       $('submissionPagesBody').innerHTML=(data.results||[]).map(r=>'<tr>'+pageCell(r.dimensions[0])+'<td class="num">'+number(r.metrics[0])+'</td><td class="num">'+number(r.metrics[1])+'</td></tr>').join('');
@@ -153,11 +159,11 @@ document.addEventListener('admin:refresh', async event => {
   context = settledRange(range); shortcuts();
   for (const id of ['aiVisitors', 'aiVisits', 'leadCount', 'leadRate', 'aiLeadCount', 'inquiryCount', 'bookingCount']) $(id).textContent = '—';
   $('aiStatus').textContent = 'Loading AI referrals…'; $('leadStatus').textContent = 'Loading conversion data…'; $('searchChange').textContent = 'Loading page-level search data…';
-  for (const [id, cols] of [['aiSourcesBody',3],['aiPagesBody',2],['leadSourcesBody',3],['leadPagesBody',3],['contactActionsBody',2],['submissionPagesBody',3],['submissionFormsBody',2],['searchPagesBody',6],['searchChangesBody',4],['searchQueryChangesBody',6]]) empty(id, cols, 'Loading…');
+  for (const [id, cols] of [['aiSourcesBody',3],['aiPagesBody',2],['aiConversionsBody',2],['leadSourcesBody',3],['leadPagesBody',3],['contactActionsBody',2],['submissionPagesBody',3],['submissionFormsBody',2],['searchPagesBody',6],['searchChangesBody',4],['searchQueryChangesBody',6]]) empty(id, cols, 'Loading…');
   await Promise.allSettled([
     refreshFocused(range),
     loadAI(range, signal, active).catch(error => { if (active() && error.name !== 'AbortError') { $('aiStatus').textContent = 'AI referral report unavailable. Your other analytics still work.'; for (const id of ['aiSourcesBody','aiPagesBody']) empty(id, 3, 'Report unavailable.'); } }),
-    loadConversions(range, signal, active).catch(error => { if (active() && error.name !== 'AbortError') { console.warn('[analytics] Conversion report failed', error.message); $('leadStatus').textContent = 'Conversion report unavailable. Confirm your Plausible goals and API access; no lead count is inferred.'; for (const id of ['leadSourcesBody','leadPagesBody','contactActionsBody','submissionPagesBody','submissionFormsBody']) empty(id, 3, 'Report unavailable.'); } }),
+    loadConversions(range, signal, active).catch(error => { if (active() && error.name !== 'AbortError') { console.warn('[analytics] Conversion report failed', error.message); $('leadStatus').textContent = 'Conversion report unavailable. Confirm your Plausible goals and API access; no lead count is inferred.'; for (const id of ['aiConversionsBody','leadSourcesBody','leadPagesBody','contactActionsBody','submissionPagesBody','submissionFormsBody']) empty(id, 3, 'Report unavailable.'); } }),
     loadSearch(range, signal, active).catch(error => { if (active() && error.name !== 'AbortError') { $('searchChange').textContent = 'Page-level search report unavailable. Use the Search Console links above.'; for (const id of ['searchPagesBody','searchQueryChangesBody']) empty(id,6,'Report unavailable.'); empty('searchChangesBody',4,'Report unavailable.'); } }),
   ]);
   if (active()) shortcuts();

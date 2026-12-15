@@ -1,4 +1,5 @@
 ---
+import { officeAddress } from '../lib/office';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
@@ -6,7 +7,7 @@ import { breadcrumbSchema } from '../lib/schema';
 
 const pageTitle = 'Privacy Policy | Cody Posey Real Estate';
 const pageDescription = 'How Cody Posey Real Estate and Popby Realty collect, use, and protect your information on cposeyrealestate.com.';
-const lastUpdated = 'October 27, 2026';
+const lastUpdated = 'December 15, 2026';
 
 const pageSchema = [
   breadcrumbSchema([
@@ -102,6 +103,8 @@ const pageSchema = [
           The optional signup also uses browser local storage to remember when its invitation was shown and whether you completed it. These preferences limit repeat invitations. The signup does not store your name, email address, or phone number in these preferences. You can clear them in your browser's site-data settings.
         </p>
 
+        <p>If our contact system cannot confirm delivery, we may retain your request in restricted Cloudflare storage for up to seven days to recover the inquiry. Recruiting requests include your contact details and the brokerage you enter. Calculator inputs such as income and transaction volume stay in your browser.</p>
+
         <h2>Your Choices</h2>
         <p>You can:</p>
         <ul>
@@ -137,7 +140,7 @@ const pageSchema = [
         <p>
           <strong>Cody Posey</strong><br />
           Popby Realty<br />
-          323 Arendes Dr, New Braunfels, TX 78130<br />
+          {officeAddress}<br />
           Phone: <a href="tel:+18303605569">(830) 360-5569</a><br />
           Email: <a href="mailto:codyposey@cposeyrealestate.com">codyposey@cposeyrealestate.com</a>
         </p>

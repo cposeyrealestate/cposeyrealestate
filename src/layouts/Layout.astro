@@ -85,7 +85,7 @@ const pageSchemas = [...homepageSchema().filter(node => !definedIds.has(node['@i
       };
       document.addEventListener('cpre:lead-submitted', (event: Event) => {
         const form = (event as CustomEvent).detail?.form;
-        if (['homepage-contact', 'contact', 'valuation-modal', 'home-valuation', 'guide-download', 'lead-gate', 'signup'].includes(form)) {
+        if (['homepage-contact', 'contact', 'valuation-modal', 'home-valuation', 'guide-download', 'lead-gate', 'signup', 'recruiting'].includes(form)) {
           track('Lead Submitted', { form });
         }
       });

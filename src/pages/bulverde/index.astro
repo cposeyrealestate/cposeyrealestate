@@ -1,4 +1,5 @@
 ---
+import guideDates from '../../data/guide-dates.json';
 import Layout from '../../layouts/Layout.astro';
 import VideoFeature from '../../components/VideoFeature.astro';
 import Navbar from '../../components/Navbar.astro';
@@ -36,7 +37,7 @@ const pageSchema = [
     url: '/bulverde/',
     image: '/images/areas/bulverde.jpg',
     datePublished: '2026-10-01',
-    dateModified: '2026-10-01',
+    dateModified: guideDates['/bulverde/'],
   }),
   collectionPageSchema({
     name: 'Bulverde Area Guide',
@@ -328,6 +329,13 @@ const pageSchema = [
     </section>
 
     <section class="section"><div class="container"><VideoFeature videoId="yKqRIDTXWYg" heading="Local example: Kinder Ranch near Bulverde" title="Kinder Ranch Community and Home Tour" description="Tour a particular community along the Highway 281 corridor with Cody. This July 4, 2026 recording is a Kinder Ranch example within the broader area." note="Builder incentives, price reductions and available homes discussed in this recording were examples at that time; request current written terms." headingLevel={2} /><p>The regional lifestyle video above compares several areas. Use the <a href="/bulverde/neighborhoods/">Bulverde neighborhood guide</a> to continue a local shortlist.</p></div></section>
+    <section class="container" style="padding-block:2rem">
+      <h2>Local guides and property examples</h2>
+      <ul style="line-height:1.65;padding-left:1.2rem;list-style:disc">
+          <li><a href="/blog/2026-03-31-neighborhood-spotlight-bulverde/"><u>Bulverde TX Neighborhood Spotlight: Prices &amp;#038; Life</u></a></li>
+          <li><a href="/blog/is-hill-country-living-right-for-you/"><u>Is Hill Country Living Right for You? A Practical Guide</u></a></li>
+      </ul>
+    </section>
   </main>
   <ParallaxBanner image="/images/areas/bulverde.jpg" alt="Bulverde, Texas Hill Country" />
 

@@ -1,4 +1,5 @@
 ---
+import { officeAddress } from '../lib/office';
 import Layout from '../layouts/Layout.astro';
 import dimensions from '../data/image-dimensions.json';
 const tidyCalPath = 'cposeyrealestate/satx-relocation';
@@ -61,7 +62,7 @@ const portrait = dimensions['/images/cody-posey.webp'];
   </main>
 
   <footer class="landing-footer wrap">
-    <p>Cody Posey, REALTOR® · Popby Realty<br />Office: (830) 321-0051 · 323 Arendes Dr, New Braunfels, TX 78130</p>
+    <p>Cody Posey, REALTOR® · Popby Realty<br />Office: (830) 321-0051 · {officeAddress}</p>
     <p class="legal"><a href="/privacy/">Privacy Policy</a><a href="/docs/trec-consumer-protection-notice.pdf" target="_blank" rel="noopener">TREC Consumer Protection Notice</a><a href="/docs/trec-iabs.pdf" target="_blank" rel="noopener">Information About Brokerage Services</a></p>
     <p>© {new Date().getFullYear()} Cody Posey Real Estate.</p>
   </footer>

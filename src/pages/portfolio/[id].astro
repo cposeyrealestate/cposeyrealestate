@@ -8,9 +8,7 @@ import { listingSchema, breadcrumbSchema, videoObjectSchema } from '../../lib/sc
 
 export function getStaticPaths() {
   // Past sales keep their detail page when they were self-hosted listings —
-  // the URL stays indexed after the sale closes instead of 404ing. Cards on
-  // /portfolio stay non-clickable for sold properties; this is for direct
-  // hits from Google and previously shared links.
+  // link to it from recent closings and keep previously shared links working.
   const internal = [
     ...(data.currentListings as any[]),
     ...(data.pastSales as any[]),
@@ -26,6 +24,8 @@ interface Listing {
   slug: string;
   mlsId?: string;
   status: string;
+  role?: string;
+  soldDate?: string;
   price: string;
   leasePrice?: string;
   address: string;
@@ -157,11 +157,11 @@ const hasMap = typeof listing.lat === 'number' && typeof listing.lng === 'number
       <div class="container detail__band-inner">
         <div class="detail__band-info">
           <span class={`detail__status ${listing.status.toLowerCase().replace(/\s+/g, '-')}`}>{listing.status}</span>
-          <h1 class={`detail__price${isClosed || !/^\$[\d,]+$/.test(displayPrice) ? ' detail__price--tbd' : ''}`}>{displayPrice}</h1>
+          <div class={`detail__price${isClosed || !/^\$[\d,]+$/.test(displayPrice) ? ' detail__price--tbd' : ''}`}>{displayPrice}</div>
           {listing.leasePrice && !isClosed && (
             <div class="detail__lease">Also available for lease at <strong>{listing.leasePrice}</strong></div>
           )}
-          <div class="detail__address">{listing.address}</div>
+          <h1 class="detail__address">{listing.address} · {listing.status}</h1>
           <div class="detail__city">{listing.city}</div>
           {listing.mlsId && <div class="detail__mls">MLS #{listing.mlsId}</div>}
         </div>
@@ -183,6 +183,7 @@ const hasMap = typeof listing.lat === 'number' && typeof listing.lng === 'number
       <div class="container detail__desc-grid">
         <div class="detail__desc">
           <h2 class="detail__h2">About This Property</h2>
+          {isClosed && <p class="detail__description"><strong>{listing.status}{listing.soldDate && ` in ${new Date(listing.soldDate).toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})}`}</strong>{listing.role && ` · Cody Posey, ${listing.role}`}. These details describe the property at listing. <a href="/portfolio/#recent-sales"><u>See other closings</u></a>.</p>}
           {descParagraphs.length > 0
             ? descParagraphs.map((p) => <p class="detail__description">{p}</p>)
             : <p class="detail__description detail__description--muted">Listing details coming soon.</p>}

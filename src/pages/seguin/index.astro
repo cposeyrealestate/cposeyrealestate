@@ -1,4 +1,5 @@
 ---
+import guideDates from '../../data/guide-dates.json';
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
@@ -36,7 +37,7 @@ const pageSchema = [
     url: '/seguin/',
     image: '/images/areas/seguin.jpg',
     datePublished: '2026-10-01',
-    dateModified: '2026-10-01',
+    dateModified: guideDates['/seguin/'],
   }),
   collectionPageSchema({
     name: 'Seguin Area Guide',

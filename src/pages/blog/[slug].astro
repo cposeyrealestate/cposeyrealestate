@@ -1,4 +1,5 @@
 ---
+import DecisionTools from '../../components/DecisionTools.astro';
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import ContactForm from '../../components/ContactForm.astro';
@@ -119,6 +120,7 @@ const formatActionStep = (step: string) =>
     <article class="post-content section">
       <div class="container">
         <div class="post-content__body">
+          <DecisionTools slug={post.slug} />
           {post.content ? (
             <Fragment set:html={articleHtml} />
           ) : (
@@ -145,7 +147,7 @@ const formatActionStep = (step: string) =>
                     {insertConversion && (
                       <div class="conversion-block">
                         <p class="cb-hook">{post.mid_post_block.hook}</p>
-                        <p class="cb-offer">{post.mid_post_block.offer}</p>
+                        <p class="cb-offer">{String(post.mid_post_block.offer || '').replace(/<[^>]*>/g, '')}</p>
                         <p class="cb-cta">
                           <a href="tel:+18303605569">Call Cody Posey Real Estate at 830.360.5569</a>
                           <span> · </span>

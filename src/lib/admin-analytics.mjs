@@ -50,7 +50,7 @@ export function joinSearchPages(current, previous) {
 }
 
 export const INQUIRY_FORMS = ['homepage-contact', 'contact', 'valuation-modal', 'home-valuation'];
-export const FORM_LABELS = { 'homepage-contact':'Homepage inquiry', contact:'Contact or property inquiry', 'valuation-modal':'Quick home valuation', 'home-valuation':'Home-value page request', 'guide-download':'Guide request', 'lead-gate':'Resource access request', signup:'General signup', 'tidycal-booking':'Confirmed embedded consultation booking' };
+export const FORM_LABELS = { 'homepage-contact':'Homepage inquiry', contact:'Contact or property inquiry', 'valuation-modal':'Quick home valuation', 'home-valuation':'Home-value page request', 'guide-download':'Guide request', 'lead-gate':'Resource access request', signup:'General signup', recruiting:'Popby recruiting inquiry', 'tidycal-booking':'Confirmed embedded consultation booking' };
 export const FOCUS_PAGES = ['/new-braunfels/new-construction/', '/home-value/', '/blog/schertz-tx-home-buying-guide-2026/', '/military-relocation/', '/military-relocation/bah-rates/', ...['veramendi','mayfair','vintage-oaks','river-chase'].map(slug=>'/new-braunfels/neighborhoods/'+slug+'/')];
 export function focusedQuery(page, dates) {
   const selected = FOCUS_PAGES.includes(page) ? page : FOCUS_PAGES[0];

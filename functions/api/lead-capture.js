@@ -55,7 +55,7 @@ export async function onRequestPost(context) {
         });
       } catch (e) {
         // Don't fail the request if webhook fails
-        console.error('Webhook error:', e);
+        console.error('Webhook delivery failed');
       }
     }
 

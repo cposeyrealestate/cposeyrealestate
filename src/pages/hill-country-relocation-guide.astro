@@ -1,4 +1,5 @@
 ---
+import guideDates from '../data/guide-dates.json';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
@@ -49,7 +50,7 @@ const pageSchema = [
     url: '/hill-country-relocation-guide/',
     image: '/images/areas/new-braunfels.jpg',
     datePublished: '2026-10-01',
-    dateModified: '2026-10-01',
+    dateModified: guideDates['/hill-country-relocation-guide/'],
   }),
   breadcrumbSchema([
     { name: 'Home', url: '/' },
@@ -64,7 +65,7 @@ const pageSchema = [
   description={pageDescription}
   type="article"
   publishedTime="2026-10-01"
-  modifiedTime="2026-10-01"
+  modifiedTime={guideDates['/hill-country-relocation-guide/']}
   schema={pageSchema}
 >
   <Navbar />
@@ -476,6 +477,17 @@ const pageSchema = [
       </div>
     </section>
 
+    <section class="container" style="padding-block:2rem">
+      <h2>Local guides and property examples</h2>
+      <ul style="line-height:1.65;padding-left:1.2rem;list-style:disc">
+          <li><a href="/blog/texas-hill-country-home-price-trends-2026-forecast/"><u>Texas Hill Country Home Price Trends: 2026 Forecast</u></a></li>
+          <li><a href="/blog/is-hill-country-living-right-for-you/"><u>Is Hill Country Living Right for You? A Practical Guide</u></a></li>
+          <li><a href="/blog/retirement-housing-texas-hill-country-2026-options/"><u>Retirement Housing Texas Hill Country: 2026 Options</u></a></li>
+          <li><a href="/blog/hill-country-living-communities-lifestyle/"><u>Hill Country Living: Communities &amp;#038; Lifestyle</u></a></li>
+          <li><a href="/blog/san-antonio-good-place-to-retire-2026/"><u>Is San Antonio a Good Place to Retire? 2026 Numbers</u></a></li>
+          <li><a href="/blog/new-braunfels-vs-san-antonio-cost-of-living-2026/"><u>New Braunfels vs San Antonio: Cost of Living Compared (2026)</u></a></li>
+      </ul>
+    </section>
   </main>
 
   <ContactForm context="I'm relocating to the Texas Hill Country and I'd like help figuring out where to land..." />

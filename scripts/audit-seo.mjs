@@ -74,6 +74,11 @@ for (const url of urls) {
   }
   const anchors = [...content.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   const anchorSet = new Set(anchors);
+  for (const [,id] of content.matchAll(/<a\b[^>]*\shref="#([^"]+)"/gi)) {
+    if (!anchorSet.has(id)) errors.push(`${url}: missing fragment #${id}`);
+  }
+  if (/&lt;\/?(?:strong|em|a|p)&gt;/i.test(content)) errors.push(`${url}: escaped formatting in body`);
+  if ((html.match(/"@type"\s*:\s*"FAQPage"/g) || []).length > 1) errors.push(`${url}: duplicate FAQPage`);
   if (path.startsWith('/blog/') && path !== '/blog/') {
     for (const match of content.matchAll(/href="#((?:article-|article-section-)[^"]+)"/g)) {
       if (!anchorSet.has(match[1])) errors.push(`${url}: article navigation points to missing #${match[1]}`);

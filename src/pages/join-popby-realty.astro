@@ -325,7 +325,7 @@ const pageSchema = [
               <div class="pb-lead" id="pbLead">
                 <div id="pbLeadForm">
                   <h3>Want a personalized breakdown?</h3>
-                  <p>We'll send you your numbers and answer any questions about what switching to Popby could look like.</p>
+                  <p>Ask Cody to walk through your savings estimate. Only your contact details and optional brokerage name are sent.</p>
                   <div class="pb-lead-fields">
                     <div class="pb-input-row"><input type="text" id="pbFirstName" placeholder="First name" /></div>
                     <div class="pb-input-row"><input type="email" id="pbEmail" placeholder="Email" /></div>
@@ -338,10 +338,10 @@ const pageSchema = [
                     <label for="pbHoneypot">Leave this field empty</label>
                     <input type="text" id="pbHoneypot" name="company_website" tabindex="-1" autocomplete="off" />
                   </div>
-                  <button class="pb-cta-btn" id="pbSendBreakdownBtn" type="button">Send Me My Breakdown</button>
+                  <button class="pb-cta-btn" id="pbSendBreakdownBtn" type="button">Request a Call from Cody</button>
                   <p class="pb-trust-line">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5l-8-3Z"/></svg>
-                    No spam, no obligation — just your numbers.
+                    Your calculator figures stay on this device.
                   </p>
                 </div>
                 <div class="pb-lead-success" id="pbLeadSuccess" hidden>
@@ -1627,15 +1627,8 @@ const pageSchema = [
     // wordmark both point.
     learnMore: "https://www.joinpopby.com/",
     defaultBooking: "https://calendly.com/popbyrealty",
-    privacy: "#",
+    privacy: "/privacy/",
 
-    // Where lead submissions get POSTed. Point this at a deployed Google
-    // Apps Script Web App URL (see google-apps-script-lead-handler.gs,
-    // shipped alongside this file) to both log every submission to a
-    // Google Sheet AND email a notification to camille@popbyrealty.com.
-    // Leave blank to keep the calculator working with zero integration —
-    // submitRecruitingLead() below still logs the lead to the console.
-    leadWebhook: ""
   };
 
   // Illustrative starting points only — real splits vary by office/market.
@@ -1805,68 +1798,18 @@ const pageSchema = [
     return slug.replace(/[-_]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
   }
 
-  /**
-   * Builds the lead payload and "submits" it. In production this is where
-   * Popby would POST to its CRM. Kept as a single, clearly-commented
-   * integration point so swapping in a real endpoint later is a one-function change.
-   */
-  function submitRecruitingLead(formInputs, calculationResult) {
-    const lead = {
-      firstName: formInputs.firstName,
-      lastName: formInputs.lastName || "",
-      email: formInputs.email,
-      phone: formInputs.phone || "",
-      currentBrokerage: formInputs.currentBrokerage || "",
-      annualGCI: formInputs.annualGCI,
-      annualTransactions: formInputs.annualTransactions,
-      estimatedCurrentBrokerageCost: calculationResult.current.total,
-      estimatedPopbyCost: calculationResult.popby.total,
-      estimatedAnnualSavings: calculationResult.savings,
-      referringAgent: PopbyReferral.ref,
-      source: PopbyReferral.source,
-      campaign: PopbyReferral.campaign,
-      submittedAt: new Date().toISOString()
-    };
-
-    // ---- LIVE INTEGRATION: Google Apps Script Web App ----------------------
-    // POPBY_LINKS.leadWebhook, once set, should point at a deployed Apps
-    // Script Web App URL. That one endpoint both:
-    //   1. Appends `lead` as a new row to a Google Sheet, and
-    //   2. Emails a notification to camille@popbyrealty.com
-    // See google-apps-script-lead-handler.gs (shipped alongside this file)
-    // for the exact script to paste in and deploy — it's a 5-minute setup,
-    // no separate email service or paid API required.
-    //
-    // Apps Script Web Apps don't return CORS headers by default, so this
-    // uses mode: "no-cors" — the request still reaches the script and still
-    // runs, we just can't read a response back in the browser. That's fine
-    // here since there's nothing in the response the UI needs.
-    if (POPBY_LINKS.leadWebhook) {
-      fetch(POPBY_LINKS.leadWebhook, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" }, // avoids an Apps Script CORS preflight
-        body: JSON.stringify(lead)
-      }).catch(err => {
-        // Never let a failed network call break the visitor's experience —
-        // the lead is already logged to the console below as a fallback.
-        console.warn("[Popby] lead webhook failed (lead still logged locally):", err);
-      });
-    } else {
-      console.log("[Popby] submitRecruitingLead — no leadWebhook configured yet, lead not sent anywhere:", lead);
-    }
-
-    // ---- OTHER FUTURE CRM / AUTOMATION INTEGRATION POINTS ------------------
-    // BoldTrail:  POST `lead` to BoldTrail's lead-capture API, mapping
-    //             referringAgent -> the receiving agent's BoldTrail user id.
-    // Zapier:     POST `lead` as JSON to a Zapier "Catch Hook" webhook URL,
-    //             then branch in Zapier on `lead.referringAgent`.
-    // Make:       same shape, POST to a Make.com webhook trigger.
-    // CRM API:    call Popby's own CRM REST API directly once it exists.
-    // -------------------------------------------------------------------------
-
-    trackEvent("lead_submitted", lead);
-    return lead;
+  async function submitRecruitingLead({ firstName, email, phone, currentBrokerage }) {
+    // Keep calculator inputs and financial results in the browser.
+    const response = await fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        firstName, email, phone, source: 'Popby recruiting inquiry',
+        message: 'Requested a Popby savings conversation. Current brokerage: ' + currentBrokerage
+      })
+    });
+    if (!response.ok || !(await response.json()).success) throw new Error('Delivery unconfirmed');
+    document.dispatchEvent(new CustomEvent('cpre:lead-submitted', { detail: { form: 'recruiting' } }));
   }
 
   /**
@@ -1883,23 +1826,8 @@ const pageSchema = [
   }
 
 
-  // ---- TRACKING EVENT STUBS --------------------------------------------
-  // Each function below is called at the relevant point in the flow. None
-  // of them call an analytics provider yet — wire in Meta Pixel / GA4 /
-  // another tool where noted, keeping referring_agent/source/campaign as
-  // custom parameters so recruiting funnels can be attributed per agent.
-  function trackEvent(eventName, extra) {
-    const payload = Object.assign({
-      referring_agent: PopbyReferral.ref,
-      source: PopbyReferral.source,
-      campaign: PopbyReferral.campaign
-    }, extra || {});
-
-    // Meta Pixel:        fbq('trackCustom', eventName, payload);
-    // Google Analytics:  gtag('event', eventName, payload);
-    // Other platform:    window.analytics && window.analytics.track(eventName, payload);
-    console.log("[Popby tracking]", eventName, payload);
-  }
+  // Calculator values and contact details must stay out of analytics.
+  function trackEvent() {}
   function calculator_started() { trackEvent("calculator_started"); }
   function calculator_completed(extra) { trackEvent("calculator_completed", extra); }
   function savings_calculated(extra) { trackEvent("savings_calculated", extra); }
@@ -1984,9 +1912,9 @@ const pageSchema = [
       }
     }
 
-    // "Send Me My Breakdown" button + bottom recruiting CTA copy
+    // "Request a Call from Cody" button + bottom recruiting CTA copy
     const talkLabel = agentLabel ? ("Talk to " + firstNameOnly(agentLabel)) : "Talk With Popby";
-    el("pbSendBreakdownBtn").textContent = "Send Me My Breakdown";
+    el("pbSendBreakdownBtn").textContent = "Request a Call from Cody";
 
     el("pbRecruitHeadline").textContent = "Let's talk.";
     el("pbBookCallBtn").textContent = agentLabel
@@ -2349,7 +2277,7 @@ const pageSchema = [
         results_shared({ savings: lastResult.savings });
       } catch (err) {
         if (err && err.name === "AbortError") { statusEl.hidden = true; return; } // user cancelled the native share sheet
-        console.warn("[Popby] share image failed:", err);
+        console.warn("[Popby] share image failed");
         statusEl.textContent = "Couldn't generate the image — try again.";
       }
     });
@@ -2405,7 +2333,7 @@ const pageSchema = [
 
   // ---- Wire the lead capture form --------------------------------------------
   function wireLeadForm() {
-    el("pbSendBreakdownBtn").addEventListener("click", () => {
+    el("pbSendBreakdownBtn").addEventListener("click", async () => {
       // Honeypot check: a real visitor never fills this field in (it's
       // off-screen and unreachable by tab). If it has a value, a bot
       // filled the form — drop the submission without any network call
@@ -2417,8 +2345,8 @@ const pageSchema = [
       const firstName = el("pbFirstName").value.trim();
       const email = el("pbEmail").value.trim();
 
-      if (!firstName || !email) {
-        el("pbFirstName").focus();
+      if (!firstName || !email || !el("pbEmail").checkValidity()) {
+        if (!firstName) el("pbFirstName").focus(); else if (!email) el("pbEmail").focus(); else el("pbEmail").reportValidity();
         return; // keep it simple for the prototype — a production build
                 // would show inline validation messaging here
       }
@@ -2437,14 +2365,20 @@ const pageSchema = [
         annualTransactions: readInputs().annualTransactions
       };
 
-      submitRecruitingLead(formInputs, lastResult);
+      const button = el("pbSendBreakdownBtn");
+      button.disabled = true;
+      try {
+        await submitRecruitingLead(formInputs);
+      } catch {
+        alert("We could not confirm delivery. Please call Cody at 830-360-5569.");
+        return;
+      } finally {
+        button.disabled = false;
+      }
 
       el("pbLeadForm").hidden = true;
       el("pbLeadSuccess").hidden = false;
-      const agentLabel = referringAgentLabel();
-      el("pbLeadSuccessCopy").textContent = agentLabel
-        ? `${firstNameOnly(agentLabel)} will follow up with your personalized breakdown shortly.`
-        : "We'll follow up with your personalized breakdown shortly.";
+      el("pbLeadSuccessCopy").textContent = "Cody received your request to discuss the savings estimate.";
     });
   }
 
