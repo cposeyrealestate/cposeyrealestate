@@ -27,6 +27,8 @@ type Current = {
 };
 
 type Past = {
+  source?: string;
+  slug?: string;
   placeholder?: boolean;
   status: string;
   soldPrice?: string;
@@ -145,6 +147,7 @@ function fmtSoldDate(iso: string) {
                     {l.sqft && <span>{l.sqft} sqft</span>}
                     {l.acres && <span>{l.acres} Acres</span>}
                   </div>
+                  {l.source === 'internal' && l.slug && <a class="p-card__cta" href={`/portfolio/${l.slug}/`}>View {l.address} details →</a>}
                   {l.role && <div class="p-card__role">Represented as {l.role}</div>}
                 </div>
               </div>

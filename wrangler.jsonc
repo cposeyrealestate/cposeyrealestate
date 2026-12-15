@@ -2,6 +2,7 @@
   "name": "cposeyrealestate",
   "compatibility_date": "2026-04-13",
   "main": "@astrojs/cloudflare/entrypoints/server",
+  "kv_namespaces": [{ "binding": "FAILED_LEADS", "id": "09f33003b83a4cab8cc77f8308a8e5fe" }],
   "assets": {
     "directory": "./dist/client",
     "binding": "ASSETS"

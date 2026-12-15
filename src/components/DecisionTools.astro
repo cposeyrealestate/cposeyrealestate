@@ -1,0 +1,65 @@
+---
+const { slug } = Astro.props;
+const cost = slug === 'new-braunfels-vs-san-antonio-cost-of-living-2026';
+const tax = slug === 'veramendi-mud-taxes-2026-new-braunfels-monthly-cost';
+const va = slug === '2026-04-16-texas-va-home-buying-guide';
+const cities = ['New Braunfels','San Antonio'];
+const checks = slug === 'schertz-tx-home-buying-guide-2026' ? [
+  'Match the legal lot and county in the contract to the appraisal district record.',
+  'Request the current tax bill and any separate assessment schedule. Mark any PID charge already counted in the bill.',
+  'Compare written lender estimates for the same term and down payment, including the payment after temporary incentives expire.',
+  'Confirm inspection, option and financing dates with your agent before signing.'
+] : slug === 'canyon-lake-short-term-rental-rules-2026' ? [
+  'Confirm the parcel, city limits and applicable district with the county and local officials.',
+  'Ask the title company for recorded restrictions and amendments. Check minimum stays and obtain current HOA rules in writing.',
+  'Ask the district and tax offices which permits and filings apply to this property.',
+  'Save dated answers and verify insurance coverage before relying on rental revenue.'
+] : [];
+---
+{(cost || tax || va || checks.length > 0) && <section class="worksheet">
+  {cost && <>
+    <h2>Compare two homes per month</h2>
+    <p>Use quotes from the same date. Enter monthly dollars for each address. Leave taxes and insurance out of the loan payment to avoid counting them twice.</p>
+    <div class="pairs">{cities.map(city => <fieldset data-budget><legend>{city}</legend>
+      {['Principal and interest or rent','Property tax','Insurance','Dues and assessments','Utilities','Commuting'].map(label => <label>{label}<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" /></label>)}
+      <strong>Monthly total <output>$0.00</output></strong>
+    </fieldset>)}</div>
+    <p>Check the <a href="https://www.comalcounty.gov/372/Tax-Rates">Comal County tax tables</a> or the corresponding county for your address. Blank fields count as zero. Values stay in this tab.</p>
+  </>}
+  {tax && <>
+    <h2>What does one district line cost per month?</h2>
+    <p>Example for December 2026 only. At a hypothetical $400,000 taxable value and $0.20 per $100, one line adds $800 a year, or $66.67 a month. Replace both numbers with the specific parcel’s figures.</p>
+    <fieldset data-district><legend>District estimate</legend><label>Taxable dollars<input type="number" min="0" value="400000" /></label><label>Rate per $100<input type="number" min="0" step="any" value="0.20" /></label><strong>Monthly amount <output>$66.67</output></strong></fieldset>
+    <p>Check the taxing units on the <a href="https://property.co.comal.tx.us/TaxEstimator">county estimator</a> against the <a href="https://www.comalcounty.gov/372/Tax-Rates">published rates</a>. Skip this amount if your total already includes it.</p>
+  </>}
+  {va && <>
+    <h2>Comparing two homes near JBSA</h2>
+    <p>Suppose a Schertz home costs $100 less each month than an alternative near your duty station. If the drive adds $65 and dues add $50 per month, the Schertz option costs $15 more. Replace these examples with your actual commute, dues and lender estimates.</p>
+    <p>Check the <a href="/military-relocation/bah-rates/">JBSA allowance for your grade and year</a> and the <a href="https://www.va.gov/housing-assistance/home-loans/home-buying-process/">VA homebuying steps</a>. Bring your dates and the two estimates to your lender.</p>
+  </>}
+  {checks.length > 0 && <>
+    <h2>{slug.startsWith('schertz') ? 'Schertz contract and district checklist' : 'Check this Canyon Lake address'}</h2>
+    {checks.map(check => <label class="check"><input type="checkbox" />{check}</label>)}
+    {slug.startsWith('schertz') ? <p>Example only. A separate $900 annual assessment adds $75 per month if it is outside your estimate. Compare the <a href="/blog/crossvine-pid-assessment-cibolo-2026/">Crossvine assessment example</a> with your lot’s actual paperwork.</p> : <p>Start with <a href="https://wordcc.com/faqs-business-owners/">WORD of Comal County</a>, the <a href="https://comal.landrecordsonline.com/">county property records search</a> and the <a href="https://comptroller.texas.gov/taxes/hotel/">Texas Comptroller</a>. Confirm any restrictions with a local attorney.</p>}
+  </>}
+</section>}
+<script>
+  for (const box of document.querySelectorAll('fieldset[data-budget], fieldset[data-district]')) {
+    const update = () => {
+      const values = Array.from(box.querySelectorAll('input'), input => Math.max(0,input.valueAsNumber || 0));
+      const total = box.hasAttribute('data-budget') ? values.reduce((a,b)=>a+b,0) : values[0]*values[1]/1200;
+      box.querySelector('output')!.value = total.toLocaleString('en-US',{style:'currency',currency:'USD'});
+    };
+    box.addEventListener('input', update);
+    update();
+  }
+</script>
+<style>
+  .worksheet{padding:clamp(1rem,3vw,2rem);background:#f6f6f4;color:#202020;border-top:3px solid #bf1818;margin:0 0 2rem}
+  .worksheet h2{margin-top:0}.worksheet a{color:#9b1515;text-decoration:underline}
+  .pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}
+  fieldset{min-width:0;background:white;border:1px solid #ccc;padding:1rem}legend{font-weight:700}
+  label{display:flex;gap:.6rem;align-items:center;justify-content:space-between;margin:.75rem 0}
+  input[type=number]{max-width:43%;padding:.5rem;font-size:1rem;border:1px solid #888}
+  .check{align-items:baseline;justify-content:flex-start}.check input{flex:none;width:1rem;height:1rem}
+</style>

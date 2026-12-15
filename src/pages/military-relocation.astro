@@ -1,4 +1,5 @@
 ---
+import guideDates from '../data/guide-dates.json';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import ShortAnswer from '../components/ShortAnswer.astro';
@@ -36,7 +37,7 @@ const faqs = [
 ];
 
 const pageSchema = [
-  articleSchema({ title: pageTitle, description: pageDescription, url: '/military-relocation/', dateModified: '2026-11-30' }),
+  articleSchema({ title: pageTitle, description: pageDescription, url: '/military-relocation/', dateModified: guideDates['/military-relocation/'] }),
   breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Military Relocation / PCS to JBSA', url: '/military-relocation/' },
@@ -104,9 +105,9 @@ const veteranPosts = [
   { slug: 'va-loan-funding-fee-rates-2026-texas', title: 'VA Funding Fee Rates 2026 in Texas', tag: 'VA Loan' },
   { slug: 'va-loan-seller-credits-4-percent-rule-new-braunfels', title: 'VA Loan Seller Credits: the 4% Rule in New Braunfels', tag: 'VA Loan' },
   { slug: '2026-04-16-texas-va-home-buying-guide', title: 'Texas VA Home Buying Guide for Veterans', tag: 'VA Loan' },
-  { slug: 'va-irrrl-refinance-texas-2026-new-braunfels', title: 'VA IRRRL Refinance Texas: 2026 New Braunfels Guide', tag: 'VA Loan' },
-  { slug: 'texas-veterans-home-buying-resources', title: 'Texas Veterans Home Buying Resources', tag: 'Resources' },
-  { slug: 'disabled-veteran-tax-exemption-texas-2026-steps', title: 'Disabled Veteran Tax Exemption Texas: 2026 Steps', tag: 'Tax Benefits' },
+  { slug: 'va-irrrl-refinance-texas-new-braunfels-pcs-guide', title: 'VA IRRRL Refinance Texas: 2026 New Braunfels Guide', tag: 'VA Loan' },
+  { slug: '2027-bah-rates-san-antonio-jbsa', title: 'What changed in 2027 JBSA housing allowances?', tag: 'Resources' },
+  { slug: 'texas-disabled-veteran-tax-exemption-guadalupe-county', title: 'Disabled veteran exemption in Guadalupe County', tag: 'Tax Benefits' },
   { slug: '2026-04-09-texas-veteran-property-tax-exemption-plan', title: 'Texas Veteran Home Tax Benefits (2026)', tag: 'Tax Benefits' },
   { slug: 'cibolo-schertz-2026-neighborhood-spotlight', title: 'Cibolo & Schertz 2026: Neighborhood Spotlight Guide', tag: 'Area Guide' },
 ];
@@ -116,7 +117,7 @@ const veteranPosts = [
   title={pageTitle}
   description={pageDescription}
   schema={pageSchema}
-  modifiedTime="2026-11-30"
+  modifiedTime={guideDates['/military-relocation/']}
 >
   <Navbar />
   <main style="padding-top: 80px;">
@@ -365,6 +366,13 @@ const veteranPosts = [
 
     <ParallaxBanner image="/images/generated/hill-country-sunset.webp" />
 
+    <section class="container" style="padding-block:2rem">
+      <h2>Local guides and property examples</h2>
+      <ul style="line-height:1.65;padding-left:1.2rem;list-style:disc">
+          <li><a href="/blog/va-loan-inspection-requirements-texas-2026/"><u>VA Loan Inspection Requirements Texas Buyers Need in 2026</u></a></li>
+          <li><a href="/blog/texas-vlb-home-loan-benefits-2026-new-braunfels/"><u>Texas VLB Home Loan Benefits 2026 in New Braunfels</u></a></li>
+      </ul>
+    </section>
     <ContactForm />
   </main>
   <Footer />

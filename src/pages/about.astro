@@ -1,4 +1,5 @@
 ---
+import seo from '../data/seo.json';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import ContactForm from '../components/ContactForm.astro';
@@ -51,6 +52,8 @@ import { personSchema, breadcrumbSchema } from '../lib/schema';
           <p>When I am not helping clients, you will find me spending time with my family, exploring the Hill Country, or working on community initiatives. Giving back to the community that welcomed us is important to me, and I am actively involved in local veteran organizations and community events.</p>
         </div>
 
+        <p>Check my Texas license {seo.person.license.number} in the <a href="https://www.trec.texas.gov/apps/license-holder-search/?lic_name=&amp;lic_hp=&amp;industry=Real+Estate"><u>TREC license holder search</u></a>. You can also see my <a href={seo.directories.realtorDotCom}><u>Realtor.com profile</u></a>, <a href="https://www.har.com/cody-posey/agent_codyposey7"><u>HAR profile</u></a> and <a href="/portfolio/#recent-sales"><u>recent closings</u></a>.</p>
+        <p>Worked with me? <a href={seo.directories.googleBusinessReview}><u>Leave a Google review</u></a>.</p>
         <p class="about__motto"><em>Educating. Serving. Delivering Results.</em></p>
 
         <div class="about__details">
@@ -64,7 +67,7 @@ import { personSchema, breadcrumbSchema } from '../lib/schema';
           </div>
           <div class="about__detail">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF1616" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>New Braunfels, Texas</span>
+            <span>New Braunfels, Texas {seo.businessAddress.postalCode}</span>
           </div>
         </div>
 
@@ -130,7 +133,7 @@ import { personSchema, breadcrumbSchema } from '../lib/schema';
         "name": "What makes your approach different from other agents?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "My approach is built on education, transparency, and service. I do not pressure clients into decisions. My military background instilled a commitment to integrity and follow-through that I bring to every transaction."
+          "text": "My approach is built on education, transparency, and service. I do not pressure clients into decisions — I give them the information and guidance they need to make the right choice for their situation. My military background instilled a commitment to integrity and follow-through that I bring to every transaction. I also invest heavily in technology and marketing to ensure my clients' homes get maximum exposure and my buyers have access to the best tools and data available."
         }
       }
     ]

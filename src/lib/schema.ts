@@ -15,22 +15,17 @@ const ORG_ID = `${SITE}#org-popby-realty`;
 const WEBSITE_ID = `${SITE}#website`;
 const BUSINESS_ID = `${SITE}#business`;
 
-function allSameAsUrls(): string[] {
+function personProfiles(): string[] {
   const s = seo.socials as Record<string, string>;
   const d = seo.directories as Record<string, string>;
   return [
-    s.facebook,
-    s.instagram,
-    s.tiktok,
-    s.youtubePrimary,
-    s.youtubeSecondary,
     s.linkedin,
     d.zillow,
     d.realtorDotCom,
     d.fastExpert,
     d.homeLight,
     d.homesDotCom,
-    d.googleBusinessReview,
+
   ].filter(Boolean);
 }
 
@@ -105,7 +100,7 @@ export function personSchema() {
       url: m.url,
     })),
     knowsAbout: seo.services,
-    sameAs: allSameAsUrls(),
+    sameAs: personProfiles(),
   };
   return person;
 }
@@ -146,17 +141,14 @@ export function localBusinessSchema() {
     logo: seo.brokerage.logo,
     telephone: seo.person.telephone,
     email: `mailto:${seo.person.email}`,
-    address: {
-      '@type': 'PostalAddress',
-      ...seo.brokerage.address,
-    },
+    address: { '@type': 'PostalAddress', ...seo.businessAddress },
     openingHoursSpecification: openingHoursSpec(),
     areaServed: serviceAreaList(),
     founder: { '@id': PERSON_ID },
     employee: { '@id': PERSON_ID },
     parentOrganization: { '@id': ORG_ID },
     priceRange: '$$',
-    sameAs: allSameAsUrls(),
+    sameAs: [seo.socials.facebook, seo.socials.instagram, seo.socials.tiktok, seo.socials.youtubePrimary, seo.socials.youtubeSecondary],
     knowsAbout: seo.services,
     memberOf: seo.person.memberOf.map((m: any) => ({
       '@type': 'Organization',

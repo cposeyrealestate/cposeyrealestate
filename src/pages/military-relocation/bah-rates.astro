@@ -1,4 +1,5 @@
 ---
+import guideDates from '../../data/guide-dates.json';
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import ContactForm from '../../components/ContactForm.astro';
@@ -51,7 +52,7 @@ const faqs = [
 ];
 
 const pageSchema = [
-  articleSchema({ title: pageTitle, description: pageDescription, url: '/military-relocation/bah-rates/', dateModified: '2026-12-10' }),
+  articleSchema({ title: pageTitle, description: pageDescription, url: '/military-relocation/bah-rates/', dateModified: guideDates['/military-relocation/bah-rates/'] }),
   breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Military Relocation / PCS to JBSA', url: '/military-relocation/' },
@@ -84,7 +85,7 @@ const lookupData = Object.fromEntries(allRows.map((r) => {
   title={pageTitle}
   description={pageDescription}
   schema={pageSchema}
-  modifiedTime="2026-12-10"
+  modifiedTime={guideDates['/military-relocation/bah-rates/']}
 >
   <Navbar />
   <main style="padding-top: 80px;">
@@ -102,6 +103,7 @@ const lookupData = Object.fromEntries(allRows.map((r) => {
     </div>
 
     <!-- Quick facts -->
+    <p class="container" style="padding-block:1.25rem">Planning a move between rate years? <a href="/blog/2027-bah-rates-san-antonio-jbsa/"><u>See how 2027 JBSA housing allowances changed by pay grade</u></a> before comparing homes.</p>
     <section class="bah-stats">
       <div class="container">
         <div class="bah-stats__grid">

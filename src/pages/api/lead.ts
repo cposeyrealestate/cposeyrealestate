@@ -11,9 +11,7 @@ import { env } from 'cloudflare:workers';
  * "My API Tokens" with either "All" or "Contacts" scope (Contacts is
  * the minimum required to create leads).
  *
- * On failure, the full lead payload is logged to the Cloudflare Worker
- * console so leads are never silently lost — you can inspect failed
- * submissions under Workers & Pages → your worker → Logs.
+ * Only failed deliveries go to restricted, expiring KV storage.
  */
 
 // Endpoint can be overridden by env var if BoldTrail ever changes paths.
@@ -99,10 +97,33 @@ function parseAddress(addr: string): {
 export const POST: APIRoute = async ({ request }) => {
   const apiKey = (env as any).BOLDTRAIL_API_KEY as string | undefined;
 
-  let leadData: Record<string, any> = {};
+  const requestId = crypto.randomUUID();
+  const timestamp = new Date().toISOString();
+  const metadata = { requestId, timestamp };
+  const invalid = () => json({ error: 'Invalid contact details', requestId }, 400);
+  let leadData: Record<string, string>;
+  const failed = async (reason: string, status: number, vendorStatus?: number) => {
+    let saved = false;
+    try {
+      await (env as any).FAILED_LEADS.put(
+        'failed:' + timestamp + ':' + requestId,
+        JSON.stringify({ ...metadata, reason, vendorStatus, lead: leadData }),
+        { expirationTtl: 7 * 86400 },
+      );
+      saved = true;
+    } catch { /* Do not expose storage exceptions or request contents. */ }
+    console.error('[lead]', { ...metadata, reason, vendorStatus, saved });
+    return json({ error: 'Unable to confirm delivery. Please contact Cody directly.', requestId }, status);
+  };
 
   try {
-    const body = await request.json();
+    const raw = await request.text();
+    if (raw.length > 32768) return invalid();
+    const body = JSON.parse(raw);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) return invalid();
+    for (const key of ['name','firstName','lastName','email','address','message','listing','listingUrl','source']) {
+      if (body[key] != null && typeof body[key] !== 'string') return invalid();
+    }
     const {
       name,
       firstName,
@@ -121,7 +142,7 @@ export const POST: APIRoute = async ({ request }) => {
       listingUrl,
     } = body;
 
-    if (!email) {
+    if (typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       return json({ error: 'Email is required' }, 400);
     }
 
@@ -140,7 +161,7 @@ export const POST: APIRoute = async ({ request }) => {
     leadData = {
       first_name: first,
       last_name: last,
-      email,
+      email: email.trim(),
       source: finalSource,
       deal_type: dealTypeForSource(finalSource),
     };
@@ -180,62 +201,30 @@ export const POST: APIRoute = async ({ request }) => {
     if (listingUrl) notes.push(`Listing URL: ${listingUrl}`);
     if (notes.length) leadData.message = notes.join('\n');
 
-    if (!apiKey) {
-      console.error('[lead] Missing BOLDTRAIL_API_KEY — leaving lead in logs', leadData);
-      return json({ error: 'Server configuration error' }, 500);
-    }
+  } catch {
+    return invalid();
+  }
 
+  if (!apiKey) return failed('configuration', 500);
+  try {
     const res = await fetch(BOLDTRAIL_API_URL, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify(leadData),
+      signal: AbortSignal.timeout(12000),
+      redirect: 'error',
     });
-
-    const responseText = await res.text();
-    let responseData: unknown;
-    try {
-      responseData = responseText ? JSON.parse(responseText) : null;
-    } catch {
-      responseData = { raw: responseText };
-    }
-
-    if (!res.ok) {
-      // Log the lead AND the BoldTrail response so nothing is lost.
-      console.error('[lead] BoldTrail rejected submission', {
-        status: res.status,
-        endpoint: BOLDTRAIL_API_URL,
-        response: responseData,
-        lead: leadData,
-      });
-      return json(
-        {
-          error: 'Failed to submit lead',
-          status: res.status,
-          details: responseData,
-        },
-        502
-      );
-    }
-
-    console.log('[lead] BoldTrail accepted submission', {
-      email,
-      source: leadData.source,
-      deal_type: leadData.deal_type,
-    });
-    return json({ success: true, data: responseData }, 200);
-  } catch (err) {
-    // Always log the lead payload even on unexpected errors.
-    console.error('[lead] Unhandled error', { error: err, lead: leadData });
-    return json({ error: 'Internal server error' }, 500);
+    if (!res.ok) return failed('rejected', 502, res.status);
+    console.log('[lead]', { ...metadata, outcome: 'accepted', vendorStatus: res.status });
+    return json({ success: true, requestId }, 200);
+  } catch {
+    return failed('delivery_unconfirmed', 502);
   }
 };
 
 function json(data: unknown, status: number) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
   });
 }

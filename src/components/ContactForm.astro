@@ -391,7 +391,7 @@ const prefillMessage = consultationOnly
       })
       .catch(function(err) {
         // Surface the failure so the lead is never silently lost.
-        console.error('[contact-form] submission failed', err);
+        console.error('[contact-form] submission failed');
         if (errorBox) errorBox.style.display = 'flex';
         submitBtn.disabled = false;
         submitBtn.textContent = originalLabel;

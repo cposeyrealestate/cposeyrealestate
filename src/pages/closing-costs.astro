@@ -1,4 +1,5 @@
 ---
+import guideDates from '../data/guide-dates.json';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import ShortAnswer from '../components/ShortAnswer.astro';
@@ -10,7 +11,7 @@ import { articleSchema, breadcrumbSchema } from '../lib/schema';
 const pageTitle = 'Texas Closing Cost Estimator | New Braunfels | Cody Posey';
 const pageDescription = 'Estimate closing costs for buying or selling a home in Texas and New Braunfels — title insurance, survey, inspections, lender fees, and promulgated-rate calculations.';
 const pageSchema = [
-  articleSchema({ title: pageTitle, description: pageDescription, url: '/closing-costs/' }),
+  articleSchema({ title: pageTitle, description: pageDescription, url: '/closing-costs/', dateModified: guideDates['/closing-costs/'] }),
   breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Closing Costs', url: '/closing-costs/' },
@@ -296,6 +297,7 @@ const pageSchema = [
     </section>
 
     <!-- FAQ Section -->
+    <div class="container" style="padding-block:2rem"><h2>What will I keep after selling in Texas?</h2><p>Enter your sale price, mortgage payoff and expected fees in the <a href="/sellers-net-sheet/"><u>Texas seller closing cost calculator</u></a> to estimate your proceeds.</p></div>
     <section class="faq-section">
       <div class="container">
         <h2>Frequently Asked Questions About Closing Costs</h2>
@@ -358,7 +360,7 @@ const pageSchema = [
         "name": "Who pays closing costs in Texas — the buyer or the seller?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Both parties pay closing costs but for different items. The seller customarily pays the owner's title policy, agent commissions, and escrow fees. The buyer pays the lender's title policy, inspection, appraisal, survey, loan origination fees, prepaid taxes and insurance, and recording fees."
+          "text": "Both parties pay closing costs, but they are responsible for different items. The seller customarily pays the owner's title policy, agent commissions, and their share of escrow fees. The buyer pays the lender's title policy, inspection, appraisal, survey, loan origination fees, prepaid taxes and insurance, and recording fees. Some costs can be negotiated between the parties as part of the purchase contract."
         }
       },
       {
@@ -366,7 +368,7 @@ const pageSchema = [
         "name": "Can the seller pay the buyer's closing costs?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Sellers can contribute toward the buyer's closing costs as part of the negotiation. The amount is subject to limits set by the loan type — typically 3-6% of the purchase price."
+          "text": "Yes. Sellers can offer to contribute toward the buyer's closing costs as part of the negotiation. This is common with FHA and VA loans, where buyers may have limited cash reserves. The amount a seller can contribute is subject to limits set by the loan type — typically 3-6% of the purchase price. Seller contributions are a useful negotiating tool, especially in a buyer's market."
         }
       },
       {
@@ -374,7 +376,7 @@ const pageSchema = [
         "name": "How accurate is this closing cost estimator?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "This calculator provides a reasonable estimate based on Texas Department of Insurance promulgated title rates and typical fees. Actual costs will vary depending on your title company, lender, transaction terms, and closing date."
+          "text": "This calculator provides a reasonable estimate based on Texas Department of Insurance promulgated title rates and typical fees in the New Braunfels area. Actual costs will vary depending on your title company, lender, transaction terms, and closing date. Property tax prorations, in particular, depend on your exact closing date and whether taxes have already been paid for the year. For a precise estimate, I can coordinate with a local title company to prepare a detailed closing statement."
         }
       }
     ]

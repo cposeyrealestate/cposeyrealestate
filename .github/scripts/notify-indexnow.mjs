@@ -1,16 +1,6 @@
-#!/usr/bin/env node
-/**
- * Diffs the current src/data/blog-posts.json against the previous commit,
- * waits for Cloudflare Pages to publish the new URLs, and submits them
- * to IndexNow.
- *
- * Runs from the repo root in GitHub Actions. Logs progress and never
- * exits with an error code that blocks deploys — IndexNow is a notification,
- * not a critical path.
- */
-
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 const SITE = 'https://cposeyrealestate.com';
 const HOST = 'cposeyrealestate.com';
@@ -18,67 +8,34 @@ const KEY = '6a9914e50be052ff5428ede33c5b64fa';
 const KEY_LOCATION = `${SITE}/${KEY}.txt`;
 const POSTS_PATH = 'src/data/blog-posts.json';
 
-// Polling config for waiting on the Cloudflare Pages deploy.
-const POLL_MAX_MS = 10 * 60 * 1000; // 10 minutes
-const POLL_INTERVAL_MS = 30 * 1000; // every 30 seconds
-
-function readJsonAtCommit(ref) {
-  try {
-    const raw = execSync(`git show ${ref}:${POSTS_PATH}`, { encoding: 'utf8' });
-    return JSON.parse(raw);
-  } catch {
-    return null; // file didn't exist at that ref (e.g., first run)
-  }
-}
-
-function postSignature(post) {
-  // Treat a post as "changed" if slug is new OR dateRaw moved.
-  return `${post.slug}|${post.dateRaw || ''}`;
-}
-
-function diffPosts(prev, curr) {
-  const prevSigs = new Map((prev || []).map((p) => [p.slug, postSignature(p)]));
-  const changed = [];
+export function changedUrls(prev, curr, files, dates, oldDates) {
+  const signatures = new Map(prev.map(p => [p.slug, JSON.stringify(p)]));
+  const urls = new Set();
   for (const post of curr) {
-    if (!post.slug) continue;
-    const before = prevSigs.get(post.slug);
-    const now = postSignature(post);
-    if (before !== now) changed.push(post.slug);
+    if (signatures.get(post.slug) !== JSON.stringify(post)) urls.add('/blog/' + post.slug + '/');
   }
-  return changed;
+  for (const file of files) {
+    if (!/^src\/pages\/.*\.astro$/.test(file) || /\[|^src\/pages\/(admin|api)\//.test(file)) continue;
+    const route = '/' + file.slice('src/pages/'.length).replace(/\.astro$/, '').replace(/(^|\/)index$/, '$1').replace(/\/$/, '');
+    urls.add(route === '/' ? route : route + '/');
+  }
+  for (const [route, date] of Object.entries(dates)) if (date !== oldDates[route]) urls.add(route);
+  return [...urls].map(path => SITE + path);
 }
 
-async function urlIsLive(url) {
-  try {
-    const res = await fetch(url, { method: 'GET', redirect: 'follow' });
-    return res.ok;
-  } catch {
-    return false;
+export async function publishedUrls(urls, revision, get = fetch) {
+  const release = await get(SITE + '/site-revision.txt', {redirect:'error'});
+  if (!release.ok || (await release.text()).trim() !== revision) return null;
+  const map = await get(SITE + '/sitemap-0.xml', {redirect:'error'});
+  if (!map.ok) return null;
+  const canonical = new Set([... (await map.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]));
+  const live = [];
+  for (const url of new Set(urls)) {
+    if (!canonical.has(url) || new URL(url).origin !== SITE) continue;
+    const res = await get(url, {method:'HEAD', redirect:'manual'});
+    if (res.status === 200) live.push(url);
   }
-}
-
-async function waitForUrls(urls) {
-  const deadline = Date.now() + POLL_MAX_MS;
-  const pending = new Set(urls);
-  while (pending.size > 0 && Date.now() < deadline) {
-    const checks = await Promise.all(
-      [...pending].map(async (u) => [u, await urlIsLive(u)]),
-    );
-    for (const [u, live] of checks) {
-      if (live) {
-        console.log(`  live: ${u}`);
-        pending.delete(u);
-      }
-    }
-    if (pending.size === 0) break;
-    console.log(`  waiting on ${pending.size} URL(s)…`);
-    await new Promise((r) => setTimeout(r, POLL_INTERVAL_MS));
-  }
-  if (pending.size > 0) {
-    console.warn(
-      `Timed out waiting for ${pending.size} URL(s) after ${POLL_MAX_MS / 1000}s — submitting anyway.`,
-    );
-  }
+  return live;
 }
 
 async function submitIndexNow(urls) {
@@ -103,41 +60,25 @@ async function submitIndexNow(urls) {
 }
 
 async function main() {
-  let urls;
-
-  const manual = process.env.MANUAL_URLS?.trim();
-  if (manual) {
-    urls = manual
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    console.log(`Manual override: submitting ${urls.length} URL(s).`);
-  } else {
-    const curr = JSON.parse(readFileSync(POSTS_PATH, 'utf8'));
-    const prev = readJsonAtCommit('HEAD~1');
-    const changedSlugs = diffPosts(prev, curr);
-    if (changedSlugs.length === 0) {
-      console.log('No new or updated blog posts in this push. Skipping.');
+  const git = (...args) => execFileSync('git', args, {encoding:'utf8',maxBuffer:32*1024*1024});
+  const ref = process.env.BEFORE_SHA || 'HEAD^';
+  const revision = git('rev-parse','HEAD').trim();
+  const dates = 'src/data/guide-dates.json';
+  const read = file => JSON.parse(readFileSync(file,'utf8'));
+  const previous = file => JSON.parse(git('show', ref + ':' + file));
+  const files = git('diff','--name-only',ref,'HEAD').trim().split('\n');
+  const urls = process.env.MANUAL_URLS?.trim()
+    ? process.env.MANUAL_URLS.split(',').map(s=>s.trim())
+    : changedUrls(previous(POSTS_PATH),read(POSTS_PATH),files,read(dates),git('ls-tree',ref,dates) ? previous(dates) : {});
+  if (!urls.length) return;
+  for (let i=0;i<20;i++) {
+    const live = await publishedUrls(urls,revision).catch(()=>null);
+    if (live) {
+      if (live.length) await submitIndexNow([...live, SITE + '/sitemap-index.xml']);
       return;
     }
-    urls = changedSlugs.map((slug) => `${SITE}/blog/${slug}/`);
-    console.log(`Detected ${urls.length} changed blog URL(s):`);
-    urls.forEach((u) => console.log(`  - ${u}`));
+    await new Promise(resolve=>setTimeout(resolve,30000));
   }
-
-  // Always include the sitemap itself so crawlers see the updated <lastmod>.
-  urls.push(`${SITE}/sitemap-index.xml`);
-
-  console.log('Waiting for URLs to go live on Cloudflare Pages…');
-  await waitForUrls(urls.filter((u) => !u.endsWith('/sitemap-index.xml')));
-
-  console.log('Submitting to IndexNow…');
-  await submitIndexNow(urls);
-  console.log('Done.');
+  throw new Error('Matching production release unavailable. No URLs submitted.');
 }
-
-main().catch((err) => {
-  console.error('notify-indexnow failed:', err);
-  // Exit 0 so a failed notification never blocks the workflow run.
-  process.exit(0);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

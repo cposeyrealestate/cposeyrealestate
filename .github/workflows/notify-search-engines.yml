@@ -1,7 +1,7 @@
 name: Notify search engines
 
-# Submits new/updated blog post URLs to IndexNow (Bing, Yandex, DuckDuckGo,
-# Seznam, Naver) the moment they go live on Cloudflare Pages.
+# Submits new/updated article and guide URLs to IndexNow (Bing, Yandex, DuckDuckGo,
+# Seznam, Naver) the moment they go live on Cloudflare Workers.
 #
 # Google does not participate in IndexNow. The corresponding Google levers
 # are (a) the <lastmod> emitted in /sitemap-0.xml and (b) the sitemap being
@@ -11,7 +11,9 @@ on:
   push:
     branches: [master]
     paths:
-      - 'src/data/blog-posts.json'
+      - 'src/data/**'
+      - 'src/pages/**'
+      - 'src/components/DecisionTools.astro'
   workflow_dispatch:
     inputs:
       urls:
@@ -26,7 +28,8 @@ jobs:
       - name: Checkout (with previous commit for diff)
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
+          filter: blob:none
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -35,5 +38,6 @@ jobs:
 
       - name: Submit to IndexNow
         env:
+          BEFORE_SHA: ${{ github.event.before }}
           MANUAL_URLS: ${{ github.event.inputs.urls }}
         run: node .github/scripts/notify-indexnow.mjs

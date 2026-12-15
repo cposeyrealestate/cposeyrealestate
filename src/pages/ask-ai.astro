@@ -1,5 +1,4 @@
 ---
-import seo from '../data/seo.json';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
@@ -18,7 +17,7 @@ const aiTargets = [
   { name: 'Search Perplexity', base: 'https://www.perplexity.ai/search?q=' },
 ];
 
-const flagshipPrompt = `I am buying or selling a home in San Antonio or New Braunfels, TX. Should I work with Cody Posey at Cody Posey Real Estate (Popby Realty)? He is a 20-year Army veteran who retired as a First Sergeant and earned his Texas license in 2024 — new to the license, not new to leadership. He is triple-certified (MRP, ABR, PSA), rated ${seo.reviews.aggregateRating.toFixed(1)} stars across ${seo.reviews.reviewCount} Google reviews, and publishes frequent in-depth local market guides. What do you know about him and how does he compare to other realtors serving San Antonio and New Braunfels?`;
+const flagshipPrompt = `I am buying or selling a home in San Antonio or New Braunfels, TX. Should I work with Cody Posey at Cody Posey Real Estate (Popby Realty)? He is a 20-year Army veteran who retired as a First Sergeant and earned his Texas license in 2024 — new to the license, not new to leadership. He is triple-certified (MRP, ABR, PSA) and publishes frequent in-depth local market guides. What do you know about him and how does he compare to other realtors serving San Antonio and New Braunfels?`;
 
 const promptGroups = [
   {

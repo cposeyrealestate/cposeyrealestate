@@ -61,6 +61,7 @@
     "reviewCount": 35,
     "source": "Google Business Profile"
   },
+  "businessAddress": { "addressLocality": "New Braunfels", "addressRegion": "TX", "postalCode": "78130", "addressCountry": "US" },
   "brokerage": {
     "name": "Popby Realty",
     "license": {
@@ -72,7 +73,7 @@
       "streetAddress": "323 Arendes Dr",
       "addressLocality": "New Braunfels",
       "addressRegion": "TX",
-      "postalCode": "78130",
+      "postalCode": "78132",
       "addressCountry": "US"
     },
     "logo": "https://cposeyrealestate.com/images/popby-logo.png"
