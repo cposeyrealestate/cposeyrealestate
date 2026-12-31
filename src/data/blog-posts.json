@@ -9945,7 +9945,7 @@
         "a": "Get the current records for both parcels and verify whether the listing figure includes exemptions. Include condo dues and separate assessments in the full comparison."
       }
     ],
-    "dateModified": "2026-12-31",
+    "dateModified": "2026-12-31T06:00:00-06:00",
     "metaDescription": "Estimate San Antonio property taxes for 2027 using your parcel, applicable exemptions and the latest adopted rates. See a worked example.",
     "featuredImageAlt": "Illustration of a stone home with a landscaped front walkway at dusk"
   },
